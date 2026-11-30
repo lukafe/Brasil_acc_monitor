@@ -23,13 +23,16 @@ Se **não houver snapshot de hoje**: rode `select brasil_monitor.capture_bcb_sna
 ## Etapa 2 — Seleção das empresas do dia
 - `tier = 'diario'` (todas) + `tier = 'rodizio'` com `rotation_slot = ((dia do ano) mod 15) + 1`.
 - Contas quentes para o agente de relacionamento: Relationship status Client / In negotiation / In conversation, ou nível de contato ≥ 2.
-- Carregue os dossiês dessas empresas com `select brasil_monitor.dossier_json(id)`. Regras de escrita no banco: `db/README.md`.
+- **Orçamento de contexto:** o dossiê completo (`dossier_json`) tem ~17–39 mil caracteres por empresa — o grupo diário inteiro passa de 1,2 milhão. Por isso:
+  - o orquestrador e o avaliador usam só o **resumo** `select brasil_monitor.dossier_brief(id)` (~1,7 mil caracteres: status, decisores, em aberto, último contato, incidentes, últimos eventos, perguntas, camadas fracas);
+  - o `dossier_json` completo é lido **dentro dos subagentes**, em lotes de no máximo 8 empresas por subagente.
+  Regras de escrita no banco: `db/README.md`.
 
 ## Etapa 3 — Coletores em paralelo (subagentes)
 Dispare ao mesmo tempo, cada um com o seu prompt de `pipeline/agentes/` e só o contexto de que precisa:
 - **Coletor de mercado** (recebe a lista de marcas + raízes de CNPJ do universo)
-- **Coletor do universo** (recebe as empresas do dia + dossiês)
-- **Relacionamento** (recebe as contas quentes + dossiês; pode ler Gmail)
+- **Coletor do universo** — um subagente por lote de até 8 empresas (≈ 7 lotes); cada um lê o `dossier_json` das suas empresas
+- **Relacionamento** — um subagente por lote de até 8 contas quentes; lê `dossier_json` e pode ler Gmail
 Se um coletor falhar ou estourar o tempo, registre e siga com o que voltou.
 
 ## Etapa 4 — Avaliador → Verificador → Redator

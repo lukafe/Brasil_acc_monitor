@@ -19,12 +19,13 @@ order by version;
 | 20261130143603 | `brasil_monitor_bcb_capture` | coletor do BCB no Postgres + `v_bcb_diff`, `v_bcb_placar`, pg_cron (ver `pipeline/coletor_bcb/capture.sql`) |
 | 20261130143625 | `brasil_monitor_runs_add_bcb_snapshot_type` | `run_type = 'bcb_snapshot'` |
 | 20261130143730 | `brasil_monitor_bcb_company_map` | `bcb_company_map` + `v_bcb_ausentes` |
+| (30/11) | `brasil_monitor_dossier_brief` | `dossier_brief(company_id)` — resumo do dossiê |
 
 ## Regras do banco (valem para o pipeline)
 - **Nada é apagado** (trigger bloqueia delete em `facts`, `sources`, `people`).
 - **Fato novo:** sempre via `brasil_monitor.upsert_fact(company_id, layer, attribute, value, confidence, source_id, kind, valid_from, change_note, run_id)`. Ela valida o vocabulário e, se o atributo é de cardinalidade única, encerra o fato anterior (`substituido`, `valid_to`, `superseded_by`).
 - **Fato errado:** `retract_fact(fact_id, nota)`.
-- **Ler um dossiê:** `select brasil_monitor.dossier_json(company_id)`.
+- **Ler um dossiê:** `select brasil_monitor.dossier_json(company_id)` (completo, 17–39 mil caracteres) ou `brasil_monitor.dossier_brief(company_id)` (resumo, ~1,7 mil — use para listas e para o avaliador).
 - **Hipótese** exige `change_note` (o raciocínio).
 
 ## Estado após o backfill (30/11/2026)
