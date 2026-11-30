@@ -1,26 +1,26 @@
 # Modelo da mensagem diária
 
-Escrita pelo **redator**, publicada pelo **publicador** em `#radar-psav-brasil` (ver `config.md`). Formato Slack mrkdwn (`*negrito*`, `_itálico_`, `<url|texto>`). Português.
+Escrita pelo **redator**, publicada pelo **publicador** em `#radar-psav-brasil` (ver `config.md`). Formato: **markdown padrão** — o conector do Slack converte (`**negrito**`, `_itálico_`, `[texto](url)`, `> citação` para rascunhos). Português. O Slack acrescenta "Sent using Claude" no fim do post.
 
 ## Post principal (curto — cabe numa tela)
 
 ```
-🇧🇷 *Radar PSAV · {dia da semana} {DD/MM}*
+🇧🇷 **Radar PSAV · {dia da semana} {DD/MM}**
 _TL;DR: {N} mudanças no BCB · {N} regulação · {N} contas · {N} oportunidades_
 
-🏛 *Licenciamento*
+🏛 **Licenciamento**
 • {Empresa}: {antes} → {depois}
 • Pedido novo: {Empresa} ({modalidade})
 _Placar: {X} em exame · {Y} autorizadas (IN 701) · {Z} indeferidas_
 {se falhou: ⚠️ BCB não lido hoje — {motivo}}
 
-🤝 *Manter relacionamento* ({N})
-• *{Empresa}*: {gancho em 1 linha} → {tipo de interação}
+🤝 **Manter relacionamento** ({N})
+• **{Empresa}**: {gancho em 1 linha} → {tipo de interação}
 
-🔄 *Mudou* ({N})
+🔄 **Mudou** ({N})
 • {Empresa}: {fato antigo} → {fato novo}
 
-🎯 *Ações sugeridas* (máx. 3)
+🎯 **Ações sugeridas** (máx. 3)
 • {ação concreta} · owner: {owner}
 
 _Detalhes, links e rascunhos na thread_ 👇
@@ -33,7 +33,7 @@ Seções sem conteúdo **somem** (não escrever "nenhum"). Exceção: Licenciame
 
 ## Thread (uma resposta por bloco, nesta ordem)
 
-1. **📜 Regulação** — cada item: título, 1–2 linhas do que muda e por que importa, `<link|fonte>`.
+1. **📜 Regulação** — cada item: título, 1–2 linhas do que muda e por que importa, `[fonte](url)`.
 2. **🏢 Universo** — por empresa: o que aconteceu, leitura (à luz do dossiê), ângulo CertiK, links.
 3. **🤝 Rascunhos de relacionamento** — para cada oportunidade: contexto (owner, último contato, o que está em aberto), gancho com link, e o rascunho da mensagem (curto, no tom do Lucas, pronto para copiar).
 4. **📰 Mercado** — 3–8 itens de mercado que não são de contas do universo.
@@ -45,3 +45,6 @@ Seções sem conteúdo **somem** (não escrever "nenhum"). Exceção: Licenciame
 - Nomes das empresas pela marca (não razão social), com a razão social só quando houver ambiguidade.
 - Datas DD/MM. Sem jargão interno não explicado.
 - Serviços da CertiK pelos nomes atuais: pentest, auditoria de custódia, Proof of Reserves, Smart Contract Security Assessment (nunca "SC Audit"), CertiK Compliance.
+
+## Exemplo real
+Primeira mensagem de teste (30/11/2026): https://certik.slack.com/archives/C0CN50X6APN/p1796048728400589
