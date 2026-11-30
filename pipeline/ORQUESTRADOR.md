@@ -23,7 +23,7 @@ Se **não houver snapshot de hoje**: rode `select brasil_monitor.capture_bcb_sna
 ## Etapa 2 — Seleção das empresas do dia
 - `tier = 'diario'` (todas) + `tier = 'rodizio'` com `rotation_slot = ((dia do ano) mod 15) + 1`.
 - Contas quentes para o agente de relacionamento: Relationship status Client / In negotiation / In conversation, ou nível de contato ≥ 2.
-- Carregue os dossiês dessas empresas (`v_facts_current`, `people`, `open_questions`, últimos `events`).
+- Carregue os dossiês dessas empresas com `select brasil_monitor.dossier_json(id)`. Regras de escrita no banco: `db/README.md`.
 
 ## Etapa 3 — Coletores em paralelo (subagentes)
 Dispare ao mesmo tempo, cada um com o seu prompt de `pipeline/agentes/` e só o contexto de que precisa:

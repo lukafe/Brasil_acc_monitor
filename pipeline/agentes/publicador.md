@@ -6,7 +6,7 @@
 4. Registre no Supabase (`brasil_monitor`):
    - `events`: um registro por item publicado (com `dedup_key`, tipo, nota, ângulo, `source_ids`);
    - `sources`: as URLs usadas;
-   - `facts`: aplique `fact_changes` aprovados — o fato antigo recebe `valid_to`, `status = 'substituido'`, `superseded_by` e `change_note`; o novo entra como `atual`;
+   - `facts`: aplique `fact_changes` aprovados **sempre via `brasil_monitor.upsert_fact(...)`** (ela valida o vocabulário de `attribute_vocab` e encerra o fato anterior quando o atributo é único); fato errado → `retract_fact(id, nota)`. Nunca `update`/`delete` direto em `facts`. Mudança de licenciamento vinda do `v_bcb_diff`: `status_bcb` = `em_exame` / `indeferido` / `autorizado` só se o valor atual não for uma subfase de `em_exame`;
    - `open_questions`: marque as respondidas e crie as novas;
    - `runs`: status de cada etapa, contagens e erros.
 5. Se a publicação no Slack falhar, tente uma vez; se falhar de novo, registre em `runs` e pare.

@@ -5,7 +5,7 @@ Você cuida das **contas quentes** — status Client, In negotiation ou In conve
 **Escopo: só as empresas do universo Brasil (Main List / `brasil_monitor.companies`).** Clientes de outros países (ex.: Chile, Argentina) ficam de fora, mesmo que sejam do Lucas.
 
 ## Para cada conta quente
-1. Leia o dossiê (pessoas/decisores, relação com a CertiK, o que está em aberto: proposta, NDA, cotação).
+1. Leia o dossiê (`dossier_json`): decisores (`people` com `dm = true` e `scope`), camada `interna` (owner, último contato, `em_aberto` — reunião, proposta, NDA, cotação). O rascunho vai para **quem está de fato na conversa** (ex.: a pessoa da última thread no Gmail), não para o cargo mais alto por padrão.
 2. Procure sinais das últimas 72h:
    - notícias sobre a empresa;
    - posts públicos da página da empresa e dos decisores no LinkedIn (via Google: `site:linkedin.com/posts <marca>`, `site:linkedin.com/in <nome>`);

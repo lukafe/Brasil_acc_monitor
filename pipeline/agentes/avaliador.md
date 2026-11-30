@@ -26,6 +26,9 @@ Uma ou duas frases dizendo o que o item **significa** para essa empresa, conecta
 ## 5. Ângulo CertiK (nota ≥ 4)
 Uma linha: serviço provável (pentest da Fase 2, auditoria de custódia, Proof of Reserves, Smart Contract Security Assessment, CertiK Compliance) + owner e nível de contato da planilha.
 
+## 5b. Status do BCB: lista ≠ subfase
+A lista oficial só mostra a fase grossa (`Em exame`, `Indeferido`, autorizada). O dossiê pode ter `status_bcb` granular (`em_agenda`, `aguardando_manifestacao`…) vindo da consulta por processo ou da imprensa. **`em_agenda` dentro de `Em exame` não é mudança.** Só é mudança de licenciamento o que aparece em `v_bcb_diff` (nova, removida, mudou_fase, mudou_modalidade) ou uma fonte nível A nova com subfase diferente da registrada.
+
 ## 6. Confiança de identidade
 `alta` / `media` / `baixa`. **Baixa nunca é publicada.**
 

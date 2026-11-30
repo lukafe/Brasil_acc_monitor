@@ -1,0 +1,33 @@
+# Banco de dados — `brasil_monitor` (Supabase, projeto GTM-RAISE `eiyjwmckmoyhfidabizu`)
+
+O schema foi criado pelo fluxo de backfill dos dossiês, direto no Supabase. O SQL de cada migração fica guardado no próprio banco:
+
+```sql
+select version, name, statements
+from supabase_migrations.schema_migrations
+where name ilike '%brasil_monitor%' or array_to_string(statements,' ') ilike '%brasil_monitor%'
+order by version;
+```
+
+| Versão | Migração | O que faz |
+|---|---|---|
+| 20261130134104 | `001_brasil_monitor` | tabelas, funções `upsert_fact` / `retract_fact` / `end_fact`, views `v_facts_current`, `v_facts_changed`, `v_coverage`, trava de delete |
+| 20261130134139 | `002_attribute_vocab` | vocabulário fechado de atributos por camada (89) |
+| 20261130134745 | `003_status_bcb_valores_e_staging` | valores granulares de `status_bcb` + staging da planilha |
+| 20261130135736 | `bcb_snapshots_source_list_cnpj_root` | colunas `source_list` / `cnpj_root` |
+| 20261130135944 | `004_dossier_json` | `dossier_json(company_id)` — dossiê completo em JSON |
+| 20261130143603 | `brasil_monitor_bcb_capture` | coletor do BCB no Postgres + `v_bcb_diff`, `v_bcb_placar`, pg_cron (ver `pipeline/coletor_bcb/capture.sql`) |
+| 20261130143625 | `brasil_monitor_runs_add_bcb_snapshot_type` | `run_type = 'bcb_snapshot'` |
+| 20261130143730 | `brasil_monitor_bcb_company_map` | `bcb_company_map` + `v_bcb_ausentes` |
+
+## Regras do banco (valem para o pipeline)
+- **Nada é apagado** (trigger bloqueia delete em `facts`, `sources`, `people`).
+- **Fato novo:** sempre via `brasil_monitor.upsert_fact(company_id, layer, attribute, value, confidence, source_id, kind, valid_from, change_note, run_id)`. Ela valida o vocabulário e, se o atributo é de cardinalidade única, encerra o fato anterior (`substituido`, `valid_to`, `superseded_by`).
+- **Fato errado:** `retract_fact(fact_id, nota)`.
+- **Ler um dossiê:** `select brasil_monitor.dossier_json(company_id)`.
+- **Hipótese** exige `change_note` (o raciocínio).
+
+## Estado após o backfill (30/11/2026)
+143 empresas (48 diário, 95 rodízio) · 5.419 fatos atuais (2.616 alta, 2.226 média, 577 baixa; 288 hipóteses) · 129 substituídos · 60 retratados pela verificação · 711 pessoas (252 decisores) · 234 eventos · 529 perguntas abertas · 964 fontes · nenhum fato sem fonte.
+Lacunas: limite de buscas esgotado na Etapa 2 → rodízio mais raso (média 5,7 camadas vs 7,7 no diário; 45 empresas com < 6 camadas; 38 camadas bloqueadas e 236 parciais em `layer_coverage`). O rodízio diário de 15 dias completa essas camadas — os slots foram redistribuídos em 30/11 para equilibrar empresas fracas entre os dias.
+Os dossiês renderizados em markdown e o `backfill/RELATORIO.md` ficaram na sessão do backfill (push não autorizado lá); o banco é a fonte da verdade e `dossier_json` reconstrói qualquer dossiê.
