@@ -1,6 +1,6 @@
 # Orquestrador — prompt da tarefa agendada diária
 
-> Este é o texto que vai na tarefa agendada (todo dia, 07:00 BRT). Cada execução começa do zero: tudo que precisa saber está aqui, no repo e no Supabase.
+> Este é o texto que vai na tarefa agendada (todo dia, 06:44 BRT). Cada execução começa do zero: tudo que precisa saber está aqui, no repo e no Supabase.
 
 ---
 
@@ -12,10 +12,13 @@ Você é o orquestrador do **Radar PSAV**, o monitoramento diário das empresas 
 3. **Feedback:** leia as reações da mensagem do dia anterior no canal e grave em `brasil_monitor.feedback` (ver `pipeline/agentes/publicador.md`).
 
 ## Etapa 1 — BCB
-- Leia o snapshot de hoje em `brasil_monitor.bcb_snapshots` (gravado às 06:00 pela Edge Function `bcb-snapshot`) e o do último dia anterior disponível.
-- Se **não houver snapshot de hoje** (a função falhou): use o caminho reserva de `pipeline/coletor_bcb/README.md` (WebFetch nos dois endpoints pedindo todos os registros literalmente + `normalize.py`, conferindo totais).
-- Rode o diff (`normalize.diff`) e os alertas de saúde (`normalize.health`). Guarde o placar (totais por fase e lista).
-- Falhou tudo → o BCB entra na mensagem como `⚠️ BCB não lido hoje`. Não pare: siga com as outras etapas.
+O snapshot é gravado às 06:00 BRT dentro do Postgres (`brasil_monitor.capture_bcb_snapshot()`, agendado no `pg_cron`). Você só lê:
+- `brasil_monitor.runs` — último `run_type = 'bcb_snapshot'` de hoje: `status` ok/parcial/erro.
+- `brasil_monitor.v_bcb_diff` — mudanças entre os dois últimos snapshots (`nova`, `removida`, `mudou_fase`, `mudou_modalidade`), já com `company_id`, `brand` e `match_confidence`.
+- `brasil_monitor.v_bcb_placar` — totais por lista e fase.
+- `brasil_monitor.v_bcb_ausentes` — empresas da planilha que não aparecem em nenhuma lista do BCB.
+- Empresa nova no BCB sem correspondência em `bcb_company_map` → item de licenciamento ("pedido novo fora da planilha") e registrar no mapa com `company_id = null`.
+Se **não houver snapshot de hoje**: rode `select brasil_monitor.capture_bcb_snapshot();` uma vez. Se falhar de novo, use o caminho reserva (`pipeline/coletor_bcb/README.md`). Se tudo falhar → `⚠️ BCB não lido hoje`, e siga com as outras etapas.
 
 ## Etapa 2 — Seleção das empresas do dia
 - `tier = 'diario'` (todas) + `tier = 'rodizio'` com `rotation_slot = ((dia do ano) mod 15) + 1`.

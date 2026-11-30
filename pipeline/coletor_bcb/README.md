@@ -23,17 +23,16 @@ Lê todo dia as duas listas oficiais do Banco Central sobre ativos virtuais, sal
 
 ## Como roda
 
-**Caminho principal — Supabase (determinístico):**
-`edge_function.ts` é uma Edge Function (`bcb-snapshot`) que busca os dois endpoints, normaliza e grava em `brasil_monitor.bcb_snapshots`, mais um registro em `brasil_monitor.runs`. Agendada por `pg_cron` às 06:00 BRT (09:00 UTC). Guarda o JSON bruto em `raw`.
+**Caminho principal — dentro do Postgres (ativo desde 30/11/2026):**
+`capture.sql` cria `brasil_monitor.capture_bcb_snapshot()`, que usa a extensão `http` do Supabase para buscar os dois endpoints, normaliza e grava em `bcb_snapshots` + um registro em `runs` (`run_type = 'bcb_snapshot'`). Agendado no `pg_cron` (`brasil-monitor-bcb-snapshot`, `0 9 * * *` = 06:00 BRT). Primeiro snapshot: 30/11/2026 (120 pedidos + 24 autorizadas).
 
-**Caminho reserva — tarefa agendada do Claude:**
-se a Edge Function falhar, a tarefa diária usa WebFetch nos dois endpoints pedindo todos os registros literalmente, roda `normalize.py` e confere os totais (ver "Checagens").
+**Views para o pipeline:** `v_bcb_diff` (mudanças entre os dois últimos dias), `v_bcb_placar` (totais), `v_bcb_ausentes` (empresas da planilha fora das listas do BCB).
 
-**Diff:** `normalize.diff(anterior, atual)` devolve:
-- `novas` — empresa que entrou numa lista (pedido novo ou nova autorizada)
-- `removidas` — empresa que saiu de uma lista (ex.: saiu dos pedidos porque foi autorizada → aparece em `novas` da outra lista no mesmo dia)
-- `mudou_fase` — mesma empresa/modalidade com fase diferente (ex.: Em exame → Indeferido)
-- `mudou_modalidade`
+**Correspondência BCB ↔ planilha:** `bcb_company_map` (raiz do CNPJ → empresa). Em 30/11: 119 por CNPJ, 21 por nome exato (planilha sem CNPJ), 2 manuais de confiança média (Foxbit OTC e Núclea, CNPJ da planilha diferente do BCB), 2 fora da planilha (Higherway — indeferido; OZ Sociedade CC — autorizada IN 701). **Braza Bank** está na planilha como IN 701 mas não aparece na lista oficial de autorizadas.
+
+**Edge Function (`edge_function.ts`):** alternativa não implantada, mantida como reserva.
+
+**Caminho reserva — tarefa agendada:** WebFetch nos dois endpoints pedindo todos os registros literalmente + `normalize.py`, conferindo totais.
 
 ## Checagens de saúde (o resumo diário precisa mostrar quando falham)
 
