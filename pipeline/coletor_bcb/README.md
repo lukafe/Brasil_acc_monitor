@@ -41,12 +41,25 @@ se a Edge Function falhar, a tarefa diária usa WebFetch nos dois endpoints pedi
 - Queda de mais de 10% no total de uma lista de um dia para o outro → tratar como suspeita (provável erro da fonte), não publicar como "removidas" sem confirmar no dia seguinte.
 - Caminho reserva: a soma das contagens por fase precisa bater com o total; se não bater, refazer a leitura.
 
-## Necessidades de schema (para o chat dos dossiês, dono de `db/`)
+## Schema (aplicado em 30/11/2026 — migration `bcb_snapshots_source_list_cnpj_root`)
 
-`brasil_monitor.bcb_snapshots` precisa, além do que já está no prompt dos dossiês:
-- `source_list text` — `'pedido_spsav'` | `'autorizada'`
-- `cnpj_root text` — 8 dígitos normalizados (chave de casamento)
-- unique passa a ser `(snapshot_date, source_list, cnpj_root, modality)`
+`brasil_monitor.bcb_snapshots` ganhou:
+- `source_list text not null` — check `in ('pedido_spsav','autorizada')`
+- `cnpj_root text not null` — check `~ '^\d{8}$'` (chave de casamento)
+- unique `bcb_snapshots_date_list_root_modality_key` = `(snapshot_date, source_list, cnpj_root, modality)` com `NULLS NOT DISTINCT` (substitui o antigo `(snapshot_date, cnpj, modality)`)
+- índice `bcb_snapshots_cnpj_root_idx` em `(cnpj_root, snapshot_date desc)`
+
+```sql
+alter table brasil_monitor.bcb_snapshots
+  add column source_list text not null check (source_list in ('pedido_spsav','autorizada')),
+  add column cnpj_root text not null check (cnpj_root ~ '^\d{8}$');
+alter table brasil_monitor.bcb_snapshots drop constraint bcb_snapshots_snapshot_date_cnpj_modality_key;
+alter table brasil_monitor.bcb_snapshots add constraint bcb_snapshots_date_list_root_modality_key
+  unique nulls not distinct (snapshot_date, source_list, cnpj_root, modality);
+create index bcb_snapshots_cnpj_root_idx on brasil_monitor.bcb_snapshots (cnpj_root, snapshot_date desc);
+```
+
+**Pendente:** `brasil_monitor.runs.run_type` só aceita `backfill|diario|semanal|verificacao|manual`; a Edge Function grava `run_type: 'bcb_snapshot'`, que hoje é rejeitado. Ou incluir `bcb_snapshot` no check, ou trocar na função para `diario`.
 
 ## Lacunas conhecidas
 
