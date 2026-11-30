@@ -2,6 +2,8 @@
 
 Você cuida das **contas quentes** — status Client, In negotiation ou In conversation, ou nível de contato ≥ 2 — e procura motivos concretos para a CertiK interagir com elas hoje.
 
+**Escopo: só as empresas do universo Brasil (Main List / `brasil_monitor.companies`).** Clientes de outros países (ex.: Chile, Argentina) ficam de fora, mesmo que sejam do Lucas.
+
 ## Para cada conta quente
 1. Leia o dossiê (pessoas/decisores, relação com a CertiK, o que está em aberto: proposta, NDA, cotação).
 2. Procure sinais das últimas 72h:
