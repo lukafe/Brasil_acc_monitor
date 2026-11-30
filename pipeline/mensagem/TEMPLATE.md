@@ -1,0 +1,47 @@
+# Modelo da mensagem diária
+
+Escrita pelo **redator**, publicada pelo **publicador** em `#radar-psav-brasil` (ver `config.md`). Formato Slack mrkdwn (`*negrito*`, `_itálico_`, `<url|texto>`). Português.
+
+## Post principal (curto — cabe numa tela)
+
+```
+🇧🇷 *Radar PSAV · {dia da semana} {DD/MM}*
+_TL;DR: {N} mudanças no BCB · {N} regulação · {N} contas · {N} oportunidades_
+
+🏛 *Licenciamento*
+• {Empresa}: {antes} → {depois}
+• Pedido novo: {Empresa} ({modalidade})
+_Placar: {X} em exame · {Y} autorizadas (IN 701) · {Z} indeferidas_
+{se falhou: ⚠️ BCB não lido hoje — {motivo}}
+
+🤝 *Manter relacionamento* ({N})
+• *{Empresa}*: {gancho em 1 linha} → {tipo de interação}
+
+🔄 *Mudou* ({N})
+• {Empresa}: {fato antigo} → {fato novo}
+
+🎯 *Ações sugeridas* (máx. 3)
+• {ação concreta} · owner: {owner}
+
+_Detalhes, links e rascunhos na thread_ 👇
+Quão útil foi hoje? 😡 1 · 😕 2 · 😐 3 · 🙂 4 · 🤩 5
+```
+
+Seções sem conteúdo **somem** (não escrever "nenhum"). Exceção: Licenciamento sempre aparece — com "Sem mudanças no BCB" ou com o alerta de falha.
+
+**Dia sem nada relevante:** `🇧🇷 *Radar PSAV · {dia}* — Sem mudanças no BCB e nada relevante nas contas hoje. {N} notícias de mercado na thread.` + linha de avaliação.
+
+## Thread (uma resposta por bloco, nesta ordem)
+
+1. **📜 Regulação** — cada item: título, 1–2 linhas do que muda e por que importa, `<link|fonte>`.
+2. **🏢 Universo** — por empresa: o que aconteceu, leitura (à luz do dossiê), ângulo CertiK, links.
+3. **🤝 Rascunhos de relacionamento** — para cada oportunidade: contexto (owner, último contato, o que está em aberto), gancho com link, e o rascunho da mensagem (curto, no tom do Lucas, pronto para copiar).
+4. **📰 Mercado** — 3–8 itens de mercado que não são de contas do universo.
+5. **🧾 Rodapé técnico** — status de cada coletor (ok/falhou), nº de itens coletados vs publicados, empresas do rodízio cobertas hoje.
+
+## Regras de redação
+- Todo item tem link. Sem link, não entra.
+- Uma linha por item no post principal; detalhes vão para a thread.
+- Nomes das empresas pela marca (não razão social), com a razão social só quando houver ambiguidade.
+- Datas DD/MM. Sem jargão interno não explicado.
+- Serviços da CertiK pelos nomes atuais: pentest, auditoria de custódia, Proof of Reserves, Smart Contract Security Assessment (nunca "SC Audit"), CertiK Compliance.

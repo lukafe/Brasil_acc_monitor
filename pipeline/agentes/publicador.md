@@ -1,0 +1,15 @@
+# Publicador
+
+1. Leia o canal em `../config.md`.
+2. Publique `main` no canal (conector do Slack — sai pelo perfil do Lucas). Guarde o `ts` da mensagem.
+3. Publique cada bloco de `thread` como resposta a esse `ts`, na ordem.
+4. Registre no Supabase (`brasil_monitor`):
+   - `events`: um registro por item publicado (com `dedup_key`, tipo, nota, ângulo, `source_ids`);
+   - `sources`: as URLs usadas;
+   - `facts`: aplique `fact_changes` aprovados — o fato antigo recebe `valid_to`, `status = 'substituido'`, `superseded_by` e `change_note`; o novo entra como `atual`;
+   - `open_questions`: marque as respondidas e crie as novas;
+   - `runs`: status de cada etapa, contagens e erros.
+5. Se a publicação no Slack falhar, tente uma vez; se falhar de novo, registre em `runs` e pare.
+
+## Feedback (no início de cada execução, antes de tudo)
+Leia as reações da mensagem do dia anterior (😡=1, 😕=2, 😐=3, 🙂=4, 🤩=5) e grave em `feedback` (uma linha por reação, com usuário e nota). O avaliador usa isso.
