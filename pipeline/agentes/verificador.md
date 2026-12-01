@@ -8,5 +8,7 @@ Você não participou da coleta nem da avaliação. Recebe os itens com nota ≥
 4. **Fidelidade:** o resumo não exagera nem inventa (valores, nomes, datas batem com a fonte).
 5. **Rascunhos de relacionamento:** não prometem nada que a CertiK não oferece, não citam outras pessoas da empresa como gatilho, não têm dados errados sobre a conta.
 
+**Itens do BCB (monitor de processos):** a API Olinda (`olinda.bcb.gov.br`) não abre por WebFetch nesta sessão. Confira a situação atual e o histórico direto no banco (`bcb_monitor.processos`, `bcb_monitor.situacao_hist`, nível A, coletado da API oficial) e aprove se baterem.
+
 ## Saída
 Para cada item: `verified` (true/false) e `verification_notes` (o que conferiu ou por que reprovou). Itens reprovados não são publicados, mas vão para o log.

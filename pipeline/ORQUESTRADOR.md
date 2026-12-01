@@ -8,7 +8,7 @@ Você é o orquestrador do **Radar PSAV**, o monitoramento diário das empresas 
 
 ## Antes de começar
 1. Clone `https://github.com/lukafe/Brasil_acc_monitor` e leia: `pipeline/config.md`, `pipeline/agentes/README.md`, `pipeline/mensagem/TEMPLATE.md`.
-2. Abra um registro em `brasil_monitor.runs` (`run_type = 'diario'`).
+2. Abra um registro em `brasil_monitor.runs` (`run_type = 'diario'`, `status = 'em_andamento'` — valores aceitos: `em_andamento`, `ok`, `parcial`, `erro`).
 3. **Feedback:** leia as reações da mensagem do dia anterior no canal e grave em `brasil_monitor.feedback` (ver `pipeline/agentes/publicador.md`).
 
 ## Etapa 1 — BCB
@@ -35,6 +35,8 @@ Dispare ao mesmo tempo, cada um com o seu prompt de `pipeline/agentes/` e só o 
 - **Coletor do universo** — um subagente por lote de até 8 empresas (≈ 7 lotes); cada um lê o `dossier_json` das suas empresas
 - **Relacionamento** — um subagente por lote de até 8 contas quentes; lê `dossier_json` e pode ler Gmail
 Se um coletor falhar ou estourar o tempo, registre e siga com o que voltou.
+
+**Orçamento de buscas (WebSearch):** a execução inteira tem ~200 buscas, compartilhadas entre todos os subagentes. Em 30/11 os 14 subagentes em paralelo esgotaram a cota no meio da varredura (1–2 buscas por empresa, LinkedIn não checado). Diga a cada subagente quantas buscas ele pode gastar: mercado ≤ 15 · cada lote do universo ≤ 14 (rodízio ≤ 20) · cada lote de relacionamento ≤ 10, só para LinkedIn/decisores (notícias da empresa vêm do universo — passe a lista de marcas já cobertas) · verificador: só WebFetch. Prefira WebFetch em páginas de tag/blog já conhecidas a novas buscas.
 
 ## Etapa 4 — Avaliador → Verificador → Redator
 - **Avaliador** (`avaliador.md`): todos os itens + diff do BCB + dossiês + eventos dos últimos 7 dias + feedback recente.
