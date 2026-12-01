@@ -32,6 +32,7 @@ Quão útil foi hoje? 1️⃣ · 2️⃣ · 3️⃣ · 🔥
 Seções sem conteúdo **somem** (não escrever "nenhum"). Exceção: Licenciamento sempre aparece — com "Sem mudanças no BCB" ou com o alerta de falha.
 
 **Dia sem nada relevante:** `🇧🇷 *Radar PSAV · {dia}* — Sem mudanças no BCB e nada relevante nas contas hoje. {N} notícias de mercado na thread.` + linha de avaliação.
+Só diga "Sem mudanças no BCB" se o monitor e o snapshot de hoje foram lidos; se não houve leitura nova (ex.: execução antes das 05:47/06:00), mostre o bloco de Licenciamento com o ⚠️ e o motivo. Se a coleta voltou vazia por falha ou cobertura fraca (buscas sem resultado recente, portais que não abriram), diga isso no post e não use "nada relevante".
 
 ## Thread (uma resposta por bloco, nesta ordem)
 
