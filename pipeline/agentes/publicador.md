@@ -13,4 +13,8 @@
 5. Se a publicação no Slack falhar, tente uma vez; se falhar de novo, registre em `runs` e pare.
 
 ## Feedback (no início de cada execução, antes de tudo)
-Leia as reações da mensagem do dia anterior (escala desde 01/12: 1️⃣ `:one:`=1, 2️⃣ `:two:`=2, 3️⃣ `:three:`=3, 🔥 `:fire:`=4 — nomes como o Slack devolve nas reações; outras reações são ignoradas) e grave em `feedback` (uma linha por reação, com usuário e nota). O avaliador usa isso.
+Leia **todas as mensagens do Radar dos últimos 3 dias** no canal (reais e testes), porque o time reage e comenta horas depois da publicação:
+- **Reações** (escala desde 01/12: 1️⃣ `:one:`=1, 2️⃣ `:two:`=2, 3️⃣ `:three:`=3, 🔥 `:fire:`=4 — nomes como o Slack devolve; outras reações são ignoradas): uma linha em `feedback` por reação (`message_ts`, `message_date`, `score`, `user_name` se o Slack informar, `raw`).
+- **Comentários** de pessoas (não do Lucas-bot, ou seja, respostas na thread que não são blocos do Radar): uma linha com `comentario` (texto), `reply_ts`, `user_name` e `score` nulo.
+A tabela tem índice único: use `insert … on conflict do nothing` para não duplicar o que já foi gravado.
+O avaliador e o redator recebem as notas e os comentários dos últimos 14 dias: comentário recorrente vira ajuste de critério (ex.: "trazer mais Congresso"). Se um comentário pede algo que o pipeline ainda não faz, registre em `runs.errors` como `pedido_do_time` para o Lucas ver.
