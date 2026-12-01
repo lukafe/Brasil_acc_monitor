@@ -7,16 +7,18 @@ Você cuida de um **lote de ~9 empresas** do dia e faz, de uma vez, dois trabalh
 **Escopo: só empresas do universo Brasil** (`brasil_monitor.companies`).
 
 ## Entrada
-- A lista do seu lote (`id`, `marca`, `tier`, `quente`) e os **sinais da varredura** para essas empresas. O lote pode trazer empresas fora do dia que tiveram sinal: trate-as como diário.
-- Teto de buscas informado pelo orquestrador (padrão **10 por lote**).
+- A lista do seu lote (`id`, `marca`, `tier`, `quente`) e as **matérias do Google News** (`news_do_dia`: título, veículo, data, link do Google News) dessas empresas. O lote pode trazer empresas fora do dia que tiveram matéria: trate-as como diário.
+- Teto de buscas informado pelo orquestrador (padrão **15 por lote**).
 - Para cada empresa: `select brasil_monitor.dossier_focus(id)` (~6 mil caracteres: chave, decisores, pessoas, perguntas abertas, camadas fracas com o que já foi buscado, fatos dos últimos 30 dias, quando o último contato foi visto). Leia o `dossier_json(id)` completo só se precisar comparar um fato antigo específico.
 - Atributos novos precisam existir em `brasil_monitor.attribute_vocab`.
 
 ## Onde gastar as buscas (nesta ordem)
-1. **Empresa com sinal da varredura:** confirme a identidade e aprofunde (1–2 buscas ou WebFetch no link do sinal).
+1. **Empresa com matéria:** confirme a identidade e ache o link original com uma busca pelo título entre aspas (o link do Google News é só redirecionamento). Se valer, aprofunde com mais 1 busca.
 2. **Conta quente:** posts públicos da empresa e dos decisores no LinkedIn via Google (`site:linkedin.com/posts <marca>`, `site:linkedin.com/in <nome>`), mudanças de cargo, palestras, entrevistas. Agrupe: uma busca pode cobrir 2–3 decisores (`"Nome A" OR "Nome B" <marca>`).
 3. **Empresa do rodízio:** pelo menos **1 busca própria** mesmo sem sinal; com sobra, ataque as perguntas abertas e as camadas `bloqueado`/`parcial`, sem repetir o que está em `ja_buscado`.
-4. Diário sem sinal e não quente: a varredura já cobriu, então não gaste busca extra.
+4. Diário sem matéria e não quente: o Google News já cobriu, então não gaste busca extra.
+
+WebFetch só em URLs que vieram de um resultado de WebSearch (as outras são bloqueadas). Item sem link original achado: use o link do Google News e diga o veículo em `notes`.
 
 Antes de reportar, descarte URLs já processadas com `select brasil_monitor.urls_vistas(array[...])`.
 
@@ -38,7 +40,7 @@ Não há limite de frequência: se há sinal relevante, sugira.
 
 ## Saída
 JSON:
-- `items`: contrato de `README.md` com `collector = "conta"`. Item de oportunidade traz também `interaction_type`, `context` e `draft`;
+- `items`: contrato de `README.md` com `collector = "conta"` e `company_id`. Item de oportunidade traz também `interaction_type`, `context` e `draft`;
 - `fact_changes`, `answered_questions`, `new_questions`;
 - `coverage`: para cada empresa, as camadas checadas e as buscas usadas; empresa sem busca hoje marcada `"nao_coberta"` (nunca "sem novidades");
 - `buscas_usadas`.

@@ -1,12 +1,12 @@
 # Agentes do pipeline diário
 
-Cada arquivo desta pasta é o prompt de um agente. O orquestrador (`../ORQUESTRADOR.md`) monta o dia com `plano_do_dia()`, roda a coleta em funil (varredura barata sobre o universo → agentes de conta só onde vale), junta tudo e passa pelo avaliador → verificador → redator → publicador.
+Cada arquivo desta pasta é o prompt de um agente. O orquestrador (`../ORQUESTRADOR.md`) monta o dia com `plano_do_dia()` e `news_do_dia()` (notícias já capturadas no banco), roda mercado e agentes de conta em paralelo, junta tudo e passa pelo avaliador → verificador → redator → publicador.
 
 | Agente | Arquivo | Tipo | Entrada | Saída |
 |---|---|---|---|---|
 | Coletor BCB | `../coletor_bcb/` | código | endpoints do BCB | snapshot + diff |
 | Coletor de mercado | `coletor_mercado.md` | LLM (sonnet) | fontes regulatórias e imprensa | itens |
-| Varredura | `varredura.md` | LLM (sonnet) | universo inteiro em grupos de ~6 marcas | sinais |
+| Notícias (Google News RSS) | `brasil_monitor.capture_news` | código (pg_cron) | ~144 empresas + 12 temas | `news_raw` / `news_do_dia()` |
 | Agente de conta | `conta.md` | LLM (sonnet) | lote de ~9 empresas do dia + sinais | itens, mudanças de fato, oportunidades + rascunhos |
 | Avaliador | `avaliador.md` | LLM | todos os itens + dossiês + log de 7 dias | itens classificados |
 | Verificador | `verificador.md` | LLM | itens com nota ≥ 3 | itens aprovados/reprovados |
@@ -19,7 +19,7 @@ Cada arquivo desta pasta é o prompt de um agente. O orquestrador (`../ORQUESTRA
 ```json
 {
   "collector": "mercado | conta | bcb",
-  "company_cnpj_root": "66643089 ou null (evento de mercado)",
+  "company_id": "uuid de brasil_monitor.companies ou null (evento de mercado)",
   "company_name": "Wynx Exchange",
   "headline": "frase curta, nas palavras do agente (não copiar o título da fonte)",
   "summary": "2-3 frases parafraseadas",
@@ -31,7 +31,7 @@ Cada arquivo desta pasta é o prompt de um agente. O orquestrador (`../ORQUESTRA
 }
 ```
 
-O **avaliador** acrescenta: `type`, `subtype`, `relevance` (1–5), `reading` (leitura à luz do dossiê), `certik_angle`, `entity_confidence` (alta/média/baixa), `fact_changes` ([{attribute, old, new}]), `dedup_key`.
+O **avaliador** acrescenta: `type`, `subtype`, `relevance` (1–5), `reading` (leitura à luz do dossiê), `certik_angle`, `entity_confidence` (alta/média/baixa), `fact_changes` ([{attribute, old, new}]), `dedup_key` (`{company_id|mercado}:{tipo}:{resumo-curto}`).
 O **verificador** acrescenta: `verified` (true/false) e `verification_notes`.
 
 ## Regras comuns a todos os agentes

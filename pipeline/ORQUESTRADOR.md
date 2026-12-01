@@ -21,35 +21,32 @@ O snapshot é gravado às 06:00 BRT dentro do Postgres (`brasil_monitor.capture_
 - Empresa nova no BCB sem correspondência em `bcb_company_map` → item de licenciamento ("pedido novo fora da planilha") e registrar no mapa com `company_id = null`.
 Se **não houver snapshot de hoje**: rode `select brasil_monitor.capture_bcb_snapshot();` uma vez. Se falhar de novo, use o caminho reserva (`pipeline/coletor_bcb/README.md`). Se tudo falhar → `⚠️ BCB não lido hoje`, e siga com as outras etapas.
 
-## Etapa 2 — Plano do dia (pronto no banco)
-Rode `select brasil_monitor.plano_do_dia()->'totais', brasil_monitor.plano_do_dia()->'rotation_slot', brasil_monitor.plano_do_dia()->'lotes';`
-- `lotes`: 6 lotes de ~9 empresas (grupo diário + rodízio do dia), já balanceados por contas quentes e camadas fracas.
-- Os grupos da varredura (`->'varredura'`) você **não** lê: o subagente da varredura busca sozinho.
-- **Orçamento de contexto:** você e o avaliador usam só `dossier_brief(id)` (~1,7 mil caracteres). Os subagentes de conta leem `dossier_focus(id)` (~6 mil). O `dossier_json` completo (~28 mil) só em caso pontual.
+## Etapa 2 — Plano do dia e notícias (prontos no banco)
+- `select brasil_monitor.plano_do_dia()->'totais', brasil_monitor.plano_do_dia()->'rotation_slot', brasil_monitor.plano_do_dia()->'lotes';` — 6 lotes de ~9 empresas (grupo diário + rodízio do dia).
+- **Notícias:** o `pg_cron` captura o Google News (RSS, com data e veículo) das ~144 empresas e de 12 temas regulatórios entre 06:00 e 06:20 BRT (`brasil_monitor.capture_news`, saúde em `runs` com `run_type = 'news_rss'`). Leia `select brasil_monitor.news_do_dia(72)`: matérias por empresa (só as que citam a marca no título) e por tema. **Essa é a varredura do universo** — não gaste WebSearch para descobrir notícia de empresa.
+  - Se a captura de hoje falhou ou não existe (`runs` news_rss de hoje com erro), rode `select brasil_monitor.capture_news(b, 8, '3d')` para os blocos que faltam (0 a 7), um por chamada.
+- **Orçamento de contexto:** você e o avaliador usam só `dossier_brief(id)` (~1,7 mil caracteres). Os agentes de conta leem `dossier_focus(id)` (~6 mil). O `dossier_json` completo (~28 mil) só em caso pontual.
 Regras de escrita no banco: `db/README.md`.
 
-## Etapa 3 — Funil de coleta (subagentes)
-**3a — em paralelo, modelo `sonnet`:**
-- **Coletor de mercado** (`coletor_mercado.md`): teto de **20** buscas.
-- **Varredura** (`varredura.md`): todo o universo em grupos de ~6 marcas, teto de **25** buscas. Devolve `sinais`.
-
-**3b — depois da 3a, modelo `sonnet`:**
-- **Agente de conta** (`conta.md`): **6 subagentes**, um por lote, teto de **10** buscas cada. Cada um recebe a sua lista do plano e os sinais da varredura das suas empresas.
-- Empresa **fora do dia** com sinal da varredura (confiança alta ou média): entra no lote com menos empresas (no máximo 3 extras por lote; o excedente vai para o rodapé como "sinal não aprofundado").
-- Um item de mercado que cite empresa do universo também vale como sinal para o lote dela.
+## Etapa 3 — Coleta (subagentes, modelo `sonnet`, em paralelo)
+- **Coletor de mercado** (`coletor_mercado.md`): recebe as matérias de `temas` do `news_do_dia`; teto de **20** buscas.
+- **Agente de conta** (`conta.md`): **6 subagentes**, um por lote, teto de **15** buscas cada. Cada um recebe a sua lista do plano **e as matérias do `news_do_dia` das suas empresas**.
+- Empresa **fora do dia** com matéria no `news_do_dia`: entra no lote com menos empresas (no máximo 4 extras por lote; o excedente vai para o mercado como item, ou para o rodapé como "sinal não aprofundado").
 
 **Orçamento de WebSearch** (cota de ~200 por execução, somando todos os subagentes):
 | Agente | Teto |
 |---|---|
 | Mercado | 20 |
-| Varredura | 25 |
-| Conta (6 × 10) | 60 |
-| Verificador | 20 (prefira WebFetch nos links dos itens) |
-| Reserva | ~75 (só para refazer coletor que falhou) |
+| Conta (6 × 15) | 90 |
+| Verificador | 30 (achar o link original de cada matéria) |
+| Reserva | ~60 |
 
-Diga o teto e o modelo no prompt de cada subagente (`model: "sonnet"` no Agent). Empresa sem busca vai para o rodapé técnico como "não coberta hoje", nunca como "sem novidades". Se um coletor falhar ou estourar o tempo, registre e siga com o que voltou.
+Diga o teto e o modelo no prompt de cada subagente (`model: "sonnet"` no Agent). **WebFetch nos subagentes:** só em URLs que vieram de um resultado de WebSearch (os outros são bloqueados). Empresa sem busca vai para o rodapé técnico como "não coberta hoje", nunca como "sem novidades". Se um coletor falhar ou estourar o tempo, registre e siga com o que voltou.
+
+**Modo teste do zero:** se a mensagem de disparo pedir, ignore a deduplicação contra o que já foi publicado (`news_do_dia(72, true)`, eventos do monitor dos últimos 7 dias mesmo já notificados, sem filtro de "já saiu") e **não marque** `notificado_em` nem grave `events`.
 
 ## Etapa 4 — Avaliador → Verificador → Redator (modelo padrão: é onde está a qualidade)
+Dia fraco não vira post vazio: se poucos itens chegam a nota 3, a thread mostra até 5 itens nota 2 do universo num bloco "No radar (sinal fraco)".
 - **Avaliador** (`avaliador.md`): todos os itens + diff do BCB + dossiês + eventos dos últimos 7 dias + feedback recente.
 - **Verificador** (`verificador.md`, subagente separado, que não viu as etapas anteriores, no modelo padrão): itens com nota ≥ 3.
 - **Redator** (`redator.md`): itens aprovados + diff + placar + saúde dos coletores → `{main, thread}`.

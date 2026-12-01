@@ -27,6 +27,7 @@ order by version;
 - **Fato novo:** sempre via `brasil_monitor.upsert_fact(company_id, layer, attribute, value, confidence, source_id, kind, valid_from, change_note, run_id)`. Ela valida o vocabulário e, se o atributo é de cardinalidade única, encerra o fato anterior (`substituido`, `valid_to`, `superseded_by`).
 - **Fato errado:** `retract_fact(fact_id, nota)`.
 - **Ler um dossiê:** `select brasil_monitor.dossier_json(company_id)` (completo, 17–39 mil caracteres) ou `brasil_monitor.dossier_brief(company_id)` (resumo, ~1,7 mil — use para listas e para o avaliador) ou `brasil_monitor.dossier_focus(company_id)` (~6 mil — o que o agente de conta precisa no dia).
+- **Notícias:** `capture_news(bloco, 8, '3d')` (pg_cron `brasil-monitor-news-b0..b7`, 06:02–06:23 BRT) busca no Google News RSS (reserva automática: Bing News RSS) as ~144 empresas + `news_temas`, grava em `news_raw` (dedup por empresa/tema + título + veículo) e registra em `runs` (`news_rss`). Pausa de 1,5 s entre consultas: rajadas de ~180 seguidas levam 503 do Google. `news_do_dia(horas, ignorar_vistas)` devolve as matérias que citam a marca no título/resumo, por empresa e por tema.
 - **Plano do dia:** `brasil_monitor.plano_do_dia(data, lotes=6, por_grupo=6)` → `totais`, `rotation_slot`, `lotes` e grupos da `varredura`. `brasil_monitor.urls_vistas(text[], dias=7)` diz quais URLs já foram processadas.
 - **Hipótese** exige `change_note` (o raciocínio).
 

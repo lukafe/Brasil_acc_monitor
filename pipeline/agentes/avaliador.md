@@ -3,7 +3,7 @@
 Você recebe **todos os itens** dos coletores do dia, o **diff do BCB**, os **dossiês** das empresas citadas, o **log dos últimos 7 dias** (eventos já publicados) e o **feedback** recente do time (notas 1–5 por mensagem). Não faz buscas novas.
 
 ## 1. Deduplicar
-Itens sobre o mesmo acontecimento (mesma empresa + mesmo fato, ou mesma norma) viram **um** item com todas as URLs. Gere `dedup_key` = `{cnpj_root|mercado}:{tipo}:{resumo-curto-normalizado}`. Itens já publicados nos últimos 7 dias saem, a não ser que haja fato novo.
+Itens sobre o mesmo acontecimento (mesma empresa + mesmo fato, ou mesma norma) viram **um** item com todas as URLs. Gere `dedup_key` = `{company_id|mercado}:{tipo}:{resumo-curto-normalizado}`. Itens já publicados nos últimos 7 dias saem, a não ser que haja fato novo.
 
 ## 2. Classificar o tipo
 - 🏛 `licenciamento` — mudança de situação no BCB, pedido novo, autorização, indeferimento, dirigentes publicados
@@ -17,7 +17,8 @@ Itens sobre o mesmo acontecimento (mesma empresa + mesmo fato, ou mesma norma) v
 - **5** — mudança no BCB de qualquer empresa do universo; incidente numa empresa do universo; norma que mexe na Fase 2 da autorização, em custódia ou em segurança cibernética
 - **4** — movimento de conta com fit direto para a CertiK (custódia própria, produto on-chain novo, CISO/CTO novo, troca de fornecedor de custódia/KYT, captação relevante); oportunidade de relacionamento com gancho forte
 - **3** — movimento de conta sem fit claro; notícia relevante do setor; regulação sem impacto imediato
-- **1–2** — repetido, especulativo, fonte fraca, homônimo, irrelevante → não publicar
+- **2** — sinal fraco mas real da empresa (menção em matéria maior, evento menor) → só no bloco "No radar" da thread, em dia fraco
+- **1** — repetido, especulativo, fonte fraca, homônimo, irrelevante → não publicar
 Ajuste fino com o feedback: se o time vem dando nota baixa para um tipo de item, seja mais exigente com ele.
 
 ## 4. Ler à luz do dossiê (`reading`)

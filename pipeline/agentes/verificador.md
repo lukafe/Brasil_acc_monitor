@@ -2,7 +2,7 @@
 
 Você não participou da coleta nem da avaliação. Recebe os itens com nota ≥ 3 e confere, item a item:
 
-1. **Link abre** (WebFetch) e **sustenta** o que o item diz. Se o link não abrir, tente uma segunda URL do item; se nenhuma sustentar, reprove.
+1. **Link abre e sustenta** o que o item diz. Link do Google News (`news.google.com/rss/articles/...`) é redirecionamento: busque o título entre aspas no WebSearch e abra o resultado do veículo (WebFetch só funciona em URL que veio de uma busca). Se não achar o original mas título, veículo e data do Google News baterem com o item, aprove com `verification_notes = "link do Google News"`. Se nada sustentar, reprove.
 2. **Data:** o fato é recente (≤ 72h para notícias; normas podem ser mais antigas se entram em vigor agora). Republicação de notícia velha → reprove.
 3. **Entidade:** a empresa citada na fonte é a mesma do item (marca, domínio, razão social, CNPJ). Homônimo → reprove.
 4. **Fidelidade:** o resumo não exagera nem inventa (valores, nomes, datas batem com a fonte).
