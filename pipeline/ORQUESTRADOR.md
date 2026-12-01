@@ -27,6 +27,9 @@ Se **não houver snapshot de hoje**: rode `select brasil_monitor.capture_bcb_sna
   - Matéria que é página de cotação (`binance.com/*/price/*`, `investing.com/crypto/*` e parecidas) é ruído: descarte antes de montar os lotes (homônimos de token como Ether.fi e PAX caem aqui).
   - Se a captura de hoje falhou ou não existe (`runs` news_rss de hoje com erro), rode `select brasil_monitor.capture_news(b, 24, '3d')` para os blocos que faltam (0 a 23), até 4 por chamada.
 - **Orçamento de contexto:** você e o avaliador usam só `dossier_brief(id)` (~1,7 mil caracteres). Os agentes de conta leem `dossier_focus(id)` (~6 mil). O `dossier_json` completo (~28 mil) só em caso pontual.
+- **Congresso (fonte oficial):** `select brasil_monitor.legislativo_do_dia(72)` — tramitações novas dos projetos acompanhados (Senado pela página oficial da matéria, Câmara pela API de dados abertos; `pg_cron` às 06:30 BRT, saúde em `runs` `legislativo`) e proposições novas sobre cripto/ativos virtuais/stablecoin descobertas na Câmara. Tramitação é item de **regulação nível A** (link oficial). Se uma notícia citar um projeto do Senado que não está em `leg_proposicoes`, cadastre-o (`casa = 'senado'`, `id_externo` = código da matéria na URL `www25.senado.leg.br/web/atividade/materias/-/materia/<código>`, `url` = essa página) para ser acompanhado a partir do dia seguinte.
+- **Follow-ups devidos:** `select brasil_monitor.followups_devidos(14, 10)` — contas quentes com algo em aberto e último contato entre 14 e 120 dias atrás (sem repetir conta sugerida nos últimos 7 dias). Escolha **até 3** (prioridade: In negotiation > In conversation > Client; depois o gancho mais concreto) e mande cada uma para o agente de conta do lote dela (ou para o lote com menos empresas, se ela estiver fora do dia). Elas entram em "Manter relacionamento" **mesmo sem notícia**.
+- **Subfases do BCB:** para cada evento de licenciamento, leia `select brasil_monitor.subfase_contexto('<situação nova>')` — significado (com o nível de confiança: hipótese / evidência de cliente / oficial), quantos pedidos estão nela hoje, de onde vêm e para onde vão os pedidos, e evidências de clientes. Passe ao avaliador e ao redator.
 Regras de escrita no banco: `db/README.md`.
 
 ## Etapa 3 — Coleta (subagentes, modelo `sonnet`, em paralelo)
@@ -43,6 +46,8 @@ Regras de escrita no banco: `db/README.md`.
 | Reserva | ~60 |
 
 Diga o teto e o modelo no prompt de cada subagente (`model: "sonnet"` no Agent). **WebFetch nos subagentes:** só em URLs que vieram de um resultado de WebSearch (os outros são bloqueados). Empresa sem busca vai para o rodapé técnico como "não coberta hoje", nunca como "sem novidades". Se um coletor falhar ou estourar o tempo, registre e siga com o que voltou.
+
+**Execuções reais × testes:** "já publicado" (deduplicação) conta só eventos de execuções `diario`; o que saiu em teste (`manual`) pode e deve voltar na mensagem real. Testes manuais não devem ser disparados entre 05:30 e 07:30 BRT, e não se roda `capture_news` à mão fora do agendamento (rajadas fazem o Google bloquear a captura do dia seguinte).
 
 **Modo teste do zero:** se a mensagem de disparo pedir, ignore a deduplicação contra o que já foi publicado (`news_do_dia(72, true)`, eventos do monitor dos últimos 7 dias mesmo já notificados, sem filtro de "já saiu") e **não marque** `notificado_em` nem grave `events`.
 

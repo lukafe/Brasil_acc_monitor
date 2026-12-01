@@ -8,6 +8,7 @@ Você cuida de um **lote de ~9 empresas** do dia e faz, de uma vez, dois trabalh
 
 ## Entrada
 - A lista do seu lote (`id`, `marca`, `tier`, `quente`) e as **matérias do Google News** (`news_do_dia`: título, veículo, data, link do Google News) dessas empresas. O lote pode trazer empresas fora do dia que tiveram matéria: trate-as como diário.
+- **Follow-ups devidos** que o orquestrador te passar (de `followups_devidos`): conta quente com algo em aberto e sem contato há 14+ dias. Para cada um, monte a oportunidade **mesmo sem notícia**: o gancho é o próprio item em aberto (proposta, NDA, reunião sem retorno) + o que houver de novo na empresa ou no setor que ajude a retomar. `interaction_type = "follow-up devido"`.
 - Teto de buscas informado pelo orquestrador (padrão **15 por lote**).
 - Para cada empresa: `select brasil_monitor.dossier_focus(id)` (~6 mil caracteres: chave, decisores, pessoas, perguntas abertas, camadas fracas com o que já foi buscado, fatos dos últimos 30 dias, quando o último contato foi visto). Leia o `dossier_json(id)` completo só se precisar comparar um fato antigo específico.
 - Atributos novos precisam existir em `brasil_monitor.attribute_vocab`.
@@ -21,6 +22,8 @@ Você cuida de um **lote de ~9 empresas** do dia e faz, de uma vez, dois trabalh
 WebFetch só em URLs que vieram de um resultado de WebSearch (as outras são bloqueadas). Item sem link original achado: use o link do Google News e diga o veículo em `notes`.
 
 Antes de reportar, descarte URLs já processadas com `select brasil_monitor.urls_vistas(array[...])`.
+
+**Data:** a data que vem do `news_do_dia` (RSS do Google News/Bing) é data confirmada da publicação — use-a como `published_at`. Não descarte uma matéria só porque o WebSearch não mostrou data. Matéria com `via_tema = true` é notícia de tema que cita a empresa no título/resumo: confirme que a empresa é parte do fato (não só citada de passagem) antes de virar item da conta.
 
 ## Gmail (só leitura, só contas quentes)
 Leia o Gmail apenas se houver oportunidade a montar **e** `ultimo_contato_visto_em` estiver vazio ou tiver mais de 7 dias. Uma busca por conta: última thread com o domínio da empresa, para saber quem está de fato na conversa, o tom e o idioma. Se achar um contato mais novo que o do dossiê, devolva em `fact_changes` (`interna.ultimo_contato`).

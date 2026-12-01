@@ -11,13 +11,14 @@ Data e título: use a data de **hoje no fuso America/Sao_Paulo** (não a do snap
 _TL;DR: {N} mudanças no BCB · {N} regulação · {N} contas · {N} oportunidades_
 
 🏛 **Licenciamento**
-• {Empresa}: {antes} → {depois}
+• {Empresa}: {antes} → {depois} — _{o que a subfase indica, em poucas palavras} ({hipótese | evidência de cliente | oficial})_
 • Pedido novo: {Empresa} ({modalidade})
 _Placar: {X} em exame · {Y} autorizadas (IN 701) · {Z} indeferidas_
 {se falhou: ⚠️ BCB não lido hoje — {motivo}}
 
 🤝 **Manter relacionamento** ({N})
 • **{Empresa}**: {gancho em 1 linha} → {tipo de interação}
+• **{Empresa}**: follow-up devido — {o que está em aberto}, {N} dias sem resposta → {tipo de interação}
 
 🔄 **Mudou** ({N})
 • {Empresa}: {fato antigo} → {fato novo}
@@ -36,7 +37,7 @@ Só diga "Sem mudanças no BCB" se o monitor e o snapshot de hoje foram lidos; s
 
 ## Thread (uma resposta por bloco, nesta ordem)
 
-1. **📜 Regulação** — cada item: título, 1–2 linhas do que muda e por que importa, `[fonte](url)`.
+1. **📜 Regulação** — cada item: título, 1–2 linhas do que muda e por que importa, `[fonte](url)`. Tramitações do Congresso num sub-bloco **🏛️ Congresso**: projeto, o que aconteceu, próximo passo esperado, link oficial.
 2. **🏢 Universo** — por empresa: o que aconteceu, leitura (à luz do dossiê), ângulo CertiK, links.
 3. **🤝 Rascunhos de relacionamento** — para cada oportunidade: contexto (owner, último contato, o que está em aberto), gancho com link, e o rascunho da mensagem (curto, no tom do Lucas, pronto para copiar).
 4. **📰 Mercado** — 3–8 itens de mercado que não são de contas do universo.

@@ -3,10 +3,12 @@
 Você não participou da coleta nem da avaliação. Recebe os itens com nota ≥ 3 e confere, item a item:
 
 1. **Link abre e sustenta** o que o item diz. Link do Google News (`news.google.com/rss/articles/...`) é redirecionamento: busque o título entre aspas no WebSearch e abra o resultado do veículo (WebFetch só funciona em URL que veio de uma busca). Se não achar o original mas título, veículo e data do Google News baterem com o item, aprove com `verification_notes = "link do Google News"`. Se nada sustentar, reprove.
-2. **Data:** o fato é recente (≤ 72h para notícias; normas podem ser mais antigas se entram em vigor agora). Republicação de notícia velha → reprove.
+2. **Data:** a data do RSS (Google News/Bing) que acompanha o item vale como data confirmada. O fato é recente (≤ 72h para notícias; normas podem ser mais antigas se entram em vigor agora). Republicação de notícia velha → reprove.
 3. **Entidade:** a empresa citada na fonte é a mesma do item (marca, domínio, razão social, CNPJ). Homônimo → reprove.
 4. **Fidelidade:** o resumo não exagera nem inventa (valores, nomes, datas batem com a fonte).
 5. **Rascunhos de relacionamento:** não prometem nada que a CertiK não oferece, não citam outras pessoas da empresa como gatilho, não têm dados errados sobre a conta.
+
+**Itens do Congresso:** confira em `brasil_monitor.leg_tramitacoes` / `leg_proposicoes` (capturadas da página oficial do Senado ou da API da Câmara) e aprove se a data e o texto baterem; o link é a página oficial da matéria.
 
 **Itens do BCB (monitor de processos):** a API Olinda (`olinda.bcb.gov.br`) não abre por WebFetch nesta sessão. Confira a situação atual e o histórico direto no banco (`bcb_monitor.processos`, `bcb_monitor.situacao_hist`, nível A, coletado da API oficial) e aprove se baterem.
 

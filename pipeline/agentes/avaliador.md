@@ -3,7 +3,7 @@
 Você recebe **todos os itens** dos coletores do dia, o **diff do BCB**, os **dossiês** das empresas citadas, o **log dos últimos 7 dias** (eventos já publicados) e o **feedback** recente do time (notas 1–5 por mensagem). Não faz buscas novas.
 
 ## 1. Deduplicar
-Itens sobre o mesmo acontecimento (mesma empresa + mesmo fato, ou mesma norma) viram **um** item com todas as URLs. Gere `dedup_key` = `{company_id|mercado}:{tipo}:{resumo-curto-normalizado}`. Itens já publicados nos últimos 7 dias saem, a não ser que haja fato novo.
+Itens sobre o mesmo acontecimento (mesma empresa + mesmo fato, ou mesma norma) viram **um** item com todas as URLs. Gere `dedup_key` = `{company_id|mercado}:{tipo}:{resumo-curto-normalizado}`. Itens já publicados nos últimos 7 dias **em execuções reais** (`runs.run_type = 'diario'`) saem, a não ser que haja fato novo. O que saiu só em teste (`manual`) não conta como publicado.
 
 ## 2. Classificar o tipo
 - 🏛 `licenciamento` — mudança de situação no BCB, pedido novo, autorização, indeferimento, dirigentes publicados
@@ -21,6 +21,10 @@ Itens sobre o mesmo acontecimento (mesma empresa + mesmo fato, ou mesma norma) v
 - **1** — repetido, especulativo, fonte fraca, homônimo, irrelevante → não publicar
 Ajuste fino com o feedback: se o time vem dando nota baixa para um tipo de item, seja mais exigente com ele.
 
+## 3b. Casos específicos
+- **Tramitação no Congresso** (`legislativo_do_dia`): projeto que mexe em PSAV, custódia, segregação, stablecoin ou tributação de cripto → nota 4 (5 se for votação marcada ou aprovação em comissão/plenário). Fonte oficial = nível A.
+- **Follow-up devido** (conta quente parada há 14+ dias, sem notícia): nota 4 se há proposta/NDA/reunião em aberto e o rascunho tem um motivo concreto para retomar; 3 se é só "manter contato". No máximo 3 por dia.
+
 ## 4. Ler à luz do dossiê (`reading`)
 Uma ou duas frases dizendo o que o item **significa** para essa empresa, conectando com o que já se sabe (ex.: "terceiro sinal em 30 dias de que está internalizando custódia"). Se contradiz um fato do dossiê, registre em `fact_changes`.
 
@@ -28,7 +32,7 @@ Uma ou duas frases dizendo o que o item **significa** para essa empresa, conecta
 Uma linha: serviço provável (pentest da Fase 2, auditoria de custódia, Proof of Reserves, Smart Contract Security Assessment, CertiK Compliance) + owner e nível de contato da planilha.
 
 ## 5b. Status do BCB: lista ≠ subfase
-A lista oficial só mostra a fase grossa (`Em exame`, `Indeferido`, autorizada). O dossiê pode ter `status_bcb` granular (`em_agenda`, `aguardando_manifestacao`…) vindo da consulta por processo ou da imprensa. **`em_agenda` dentro de `Em exame` não é mudança por si só.** É mudança de licenciamento (nota 5): o que aparece em `v_bcb_diff` (lista do site) **ou** em `v_bcb_eventos_pendentes` (monitor de processos: `mudanca_situacao`, `novo_pedido`, `saiu_da_lista`, `voltou_a_lista`). Imprensa dizendo outra subfase não muda nada — a fonte é o monitor. Saída da lista de pedidos = verificar no DOU/BCB se foi autorização, indeferimento ou arquivamento antes de afirmar.
+A lista oficial só mostra a fase grossa (`Em exame`, `Indeferido`, autorizada). O dossiê pode ter `status_bcb` granular (`em_agenda`, `aguardando_manifestacao`…) vindo da consulta por processo ou da imprensa. **`em_agenda` dentro de `Em exame` não é mudança por si só.** É mudança de licenciamento (nota 5): o que aparece em `v_bcb_diff` (lista do site) **ou** em `v_bcb_eventos_pendentes` (monitor de processos: `mudanca_situacao`, `novo_pedido`, `saiu_da_lista`, `voltou_a_lista`). Imprensa dizendo outra subfase não muda nada — a fonte é o monitor. Para explicar a subfase, use o `subfase_contexto` (significado + confiança + fluxo de pedidos + evidências de clientes): diga se é hipótese ou evidência e nunca apresente hipótese como fato. Saída da lista de pedidos = verificar no DOU/BCB se foi autorização, indeferimento ou arquivamento antes de afirmar.
 
 ## 6. Confiança de identidade
 `alta` / `media` / `baixa`. **Baixa nunca é publicada.**

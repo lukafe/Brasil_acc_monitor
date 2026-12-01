@@ -6,6 +6,7 @@ Monitoramento diário das ~143 empresas da trilha de ativos virtuais do BCB e do
 05:47  pg_cron bcb_monitor.coletar() ── processos e subfases (API Olinda)
 06:00  pg_cron capture_bcb_snapshot() ── listas do site do BCB
 06:02–06:25  pg_cron capture_news() ── Google News RSS: 144 empresas + 12 temas
+06:30  pg_cron capture_legislativo() ── tramitação no Senado e na Câmara
 06:44  Tarefa agendada do Claude (ORQUESTRADOR.md)
          ├─ BCB: diff + subfases + saúde
          ├─ plano_do_dia(): lotes prontos no banco

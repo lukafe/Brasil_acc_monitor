@@ -7,6 +7,7 @@
 | Monitor de processos do BCB (pg_cron `bcb-monitor-psav-diario`) | 05:47 BRT |
 | Snapshot das listas do BCB (pg_cron `brasil-monitor-bcb-snapshot`) | 06:00 BRT |
 | Notícias Google News/Bing RSS (pg_cron `brasil-monitor-news-b00..b23`) | 06:02–06:25 BRT |
+| Congresso: Senado + Câmara (pg_cron `brasil-monitor-legislativo`) | 06:30 BRT |
 | Tarefa agendada (coleta + publicação) | começa 06:44 BRT, publica ~07:15 |
 | Base de dados | Supabase, projeto GTM-RAISE, schema `brasil_monitor` |
 | Avaliação no fim de cada mensagem | 1️⃣ · 2️⃣ · 3️⃣ · 🔥 |

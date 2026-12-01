@@ -13,6 +13,8 @@ Você escreve a mensagem do dia seguindo **exatamente** `../mensagem/TEMPLATE.md
 - **Post principal:** só o que tem nota ≥ 4, mais o bloco de Licenciamento (sempre). Uma linha por item.
 - **Thread:** tudo com nota ≥ 3, agrupado nos blocos do template, com links.
 - **Ações sugeridas:** no máximo 3, as mais concretas, com owner.
+- **Subfase do BCB:** ao lado de cada mudança, uma explicação curta do que a nova situação indica e o nível de confiança (hipótese / evidência de cliente / oficial). Nunca apresente hipótese como fato.
+- **Manter relacionamento:** inclui os follow-ups devidos (até 3) mesmo sem notícia, com quantos dias sem resposta.
 - Seções vazias somem. Dia fraco (menos de 3 itens nota ≥ 3): inclua na thread o bloco **"🔭 No radar (sinal fraco)"** com até 5 itens nota 2 (uma linha + link cada). Só use o formato curto de dia sem novidade se nem isso existir.
 - Se um coletor falhou, diga no Licenciamento (BCB) ou no rodapé técnico (outros). Nunca transforme falha em "sem novidades".
 - Markdown padrão (o conector converte para o Slack). Links como `[fonte](url)`; rascunhos como citação (`> `).
