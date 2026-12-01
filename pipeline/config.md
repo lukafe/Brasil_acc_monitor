@@ -2,7 +2,7 @@
 
 | Item | Valor |
 |---|---|
-| Canal do Slack | `#radar-psav-brasil` (ID `C0CN50X6APN`) — privado; só o Lucas durante os testes |
+| Canal do Slack | `#radar-psav-brasil` (ID `C0CN50X6APN`) — privado; em teste com Lucas, Vitor Fernandes e Lígia Kirsten (desde 01/12) |
 | Remetente | perfil do Lucas (conector do Slack) |
 | Monitor de processos do BCB (pg_cron `bcb-monitor-psav-diario`) | 05:47 BRT |
 | Snapshot das listas do BCB (pg_cron `brasil-monitor-bcb-snapshot`) | 06:00 BRT |
