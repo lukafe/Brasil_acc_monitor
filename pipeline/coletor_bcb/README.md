@@ -49,7 +49,7 @@ Lê todo dia as duas listas oficiais do Banco Central sobre ativos virtuais, sal
 
 ## Monitor de processos (subfases) — ligado em 01/12/2026
 
-Segunda fonte, já existente no mesmo projeto: schema `bcb_monitor` (API Olinda `Processos_Autorizacao`, pg_cron `bcb-monitor-psav-diario`, 08:47 BRT). Tem o **número PE** e a **situação** de cada processo (`Em Agenda`, `Em Exame`…). Em 01/12: 120 pedidos de SPSAV, os mesmos 120 da lista do site; 119 casados com o universo.
+Segunda fonte, já existente no mesmo projeto: schema `bcb_monitor` (API Olinda `Processos_Autorizacao`, pg_cron `bcb-monitor-psav-diario`, 05:47 BRT desde 01/12 — antes era 08:47). Tem o **número PE** e a **situação** de cada processo (`Em Agenda`, `Em Exame`…). Em 01/12: 120 pedidos de SPSAV, os mesmos 120 da lista do site; 119 casados com o universo.
 - `brasil_monitor.v_bcb_processos` — processo → empresa (via `bcb_company_map`), com `status_bcb` normalizado (`situacao_to_status`).
 - `brasil_monitor.v_bcb_eventos_pendentes` — eventos ainda não publicados pelo Radar.
 - `brasil_monitor.sync_status_from_monitor()` — grava `status_bcb` e `processo_bcb` nos dossiês (fonte nível A). Primeira execução: 119 empresas, 51 status corrigidos.

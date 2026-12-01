@@ -17,40 +17,41 @@ O snapshot é gravado às 06:00 BRT dentro do Postgres (`brasil_monitor.capture_
 - `brasil_monitor.v_bcb_diff` — mudanças entre os dois últimos snapshots (`nova`, `removida`, `mudou_fase`, `mudou_modalidade`), já com `company_id`, `brand` e `match_confidence`.
 - `brasil_monitor.v_bcb_placar` — totais por lista e fase.
 - `brasil_monitor.v_bcb_ausentes` — empresas da planilha que não aparecem em nenhuma lista do BCB.
-- **Subfases (monitor de processos):** primeiro rode `select bcb_monitor.coletar();` (a coleta agendada do monitor é às 08:47 BRT, depois do Radar; rodar aqui traz as mudanças do dia). Se falhar, siga com o que já estiver coletado e registre o erro. Depois leia `brasil_monitor.v_bcb_eventos_pendentes` — eventos do `bcb_monitor` (API Olinda, coleta diária às 08:47 BRT) ainda não publicados: `mudanca_situacao` (ex.: Em Agenda → Em Exame), `novo_pedido`, `saiu_da_lista`, `voltou_a_lista`, já com `company_id`/`brand`. Situação atual de cada processo: `v_bcb_processos`. Mudança de subfase é licenciamento **nível A** e entra no post principal.
+- **Subfases (monitor de processos):** a coleta do `bcb_monitor` roda às 05:47 BRT no `pg_cron`, antes do Radar. Não rode `bcb_monitor.coletar()` aqui (a sessão agendada bloqueia). Se a última coleta em `bcb_monitor` não for de hoje, avise no rodapé técnico. Leia `brasil_monitor.v_bcb_eventos_pendentes` — eventos ainda não publicados: `mudanca_situacao` (ex.: Em Agenda → Em Exame), `novo_pedido`, `saiu_da_lista`, `voltou_a_lista`, já com `company_id`/`brand`. Situação atual de cada processo: `v_bcb_processos`. Mudança de subfase é licenciamento **nível A** e entra no post principal.
 - Empresa nova no BCB sem correspondência em `bcb_company_map` → item de licenciamento ("pedido novo fora da planilha") e registrar no mapa com `company_id = null`.
 Se **não houver snapshot de hoje**: rode `select brasil_monitor.capture_bcb_snapshot();` uma vez. Se falhar de novo, use o caminho reserva (`pipeline/coletor_bcb/README.md`). Se tudo falhar → `⚠️ BCB não lido hoje`, e siga com as outras etapas.
 
-## Etapa 2 — Seleção das empresas do dia
-- `tier = 'diario'` (todas) + `tier = 'rodizio'` com `rotation_slot = ((dia do ano) mod 15) + 1`.
-- Contas quentes para o agente de relacionamento: Relationship status Client / In negotiation / In conversation, ou nível de contato ≥ 2.
-- **Orçamento de contexto:** o dossiê completo (`dossier_json`) tem ~17–39 mil caracteres por empresa — o grupo diário inteiro passa de 1,2 milhão. Por isso:
-  - o orquestrador e o avaliador usam só o **resumo** `select brasil_monitor.dossier_brief(id)` (~1,7 mil caracteres: status, decisores, em aberto, último contato, incidentes, últimos eventos, perguntas, camadas fracas);
-  - o `dossier_json` completo é lido **dentro dos subagentes**, em lotes de no máximo 8 empresas por subagente.
-  Regras de escrita no banco: `db/README.md`.
+## Etapa 2 — Plano do dia (pronto no banco)
+Rode `select brasil_monitor.plano_do_dia()->'totais', brasil_monitor.plano_do_dia()->'rotation_slot', brasil_monitor.plano_do_dia()->'lotes';`
+- `lotes`: 6 lotes de ~9 empresas (grupo diário + rodízio do dia), já balanceados por contas quentes e camadas fracas.
+- Os grupos da varredura (`->'varredura'`) você **não** lê: o subagente da varredura busca sozinho.
+- **Orçamento de contexto:** você e o avaliador usam só `dossier_brief(id)` (~1,7 mil caracteres). Os subagentes de conta leem `dossier_focus(id)` (~6 mil). O `dossier_json` completo (~28 mil) só em caso pontual.
+Regras de escrita no banco: `db/README.md`.
 
-## Etapa 3 — Coletores em paralelo (subagentes)
-Dispare ao mesmo tempo, cada um com o seu prompt de `pipeline/agentes/` e só o contexto de que precisa:
-- **Coletor de mercado** (recebe a lista de marcas + raízes de CNPJ do universo)
-- **Coletor do universo** — no máximo **6 subagentes**, lotes de ~9 empresas; cada um lê o `dossier_json` das suas empresas
-- **Relacionamento** — no máximo **4 subagentes**, lotes de ~12 contas quentes; lê `dossier_json` e pode ler Gmail. Conta quente que já está num lote do universo hoje: o relacionamento usa os itens desse lote e não refaz a busca.
+## Etapa 3 — Funil de coleta (subagentes)
+**3a — em paralelo, modelo `sonnet`:**
+- **Coletor de mercado** (`coletor_mercado.md`): teto de **20** buscas.
+- **Varredura** (`varredura.md`): todo o universo em grupos de ~6 marcas, teto de **25** buscas. Devolve `sinais`.
 
-**Orçamento de WebSearch (a cota é de ~200 por execução, somando todos os subagentes):**
-| Agente | Teto total |
+**3b — depois da 3a, modelo `sonnet`:**
+- **Agente de conta** (`conta.md`): **6 subagentes**, um por lote, teto de **10** buscas cada. Cada um recebe a sua lista do plano e os sinais da varredura das suas empresas.
+- Empresa **fora do dia** com sinal da varredura (confiança alta ou média): entra no lote com menos empresas (no máximo 3 extras por lote; o excedente vai para o rodapé como "sinal não aprofundado").
+- Um item de mercado que cite empresa do universo também vale como sinal para o lote dela.
+
+**Orçamento de WebSearch** (cota de ~200 por execução, somando todos os subagentes):
+| Agente | Teto |
 |---|---|
-| Mercado | 25 |
-| Universo (6 lotes) | 15 por lote = 90 |
-| Relacionamento (4 lotes) | 10 por lote = 40 |
-| Verificador | 20 |
-| Reserva | ~25 |
-Diga o teto no prompt de cada subagente. Dentro do lote, priorize: empresas com perguntas em aberto ou camadas bloqueado/parcial, depois contas quentes, depois o resto. Empresa que ficou sem busca vai para o rodapé técnico como "não coberta hoje", nunca como "sem novidades".
-Se um coletor falhar ou estourar o tempo, registre e siga com o que voltou.
+| Mercado | 20 |
+| Varredura | 25 |
+| Conta (6 × 10) | 60 |
+| Verificador | 20 (prefira WebFetch nos links dos itens) |
+| Reserva | ~75 (só para refazer coletor que falhou) |
 
-**Orçamento de buscas (WebSearch):** a execução inteira tem ~200 buscas, compartilhadas entre todos os subagentes. Em 30/11 os 14 subagentes em paralelo esgotaram a cota no meio da varredura (1–2 buscas por empresa, LinkedIn não checado). Diga a cada subagente quantas buscas ele pode gastar: mercado ≤ 15 · cada lote do universo ≤ 14 (rodízio ≤ 20) · cada lote de relacionamento ≤ 10, só para LinkedIn/decisores (notícias da empresa vêm do universo — passe a lista de marcas já cobertas) · verificador: só WebFetch. Prefira WebFetch em páginas de tag/blog já conhecidas a novas buscas.
+Diga o teto e o modelo no prompt de cada subagente (`model: "sonnet"` no Agent). Empresa sem busca vai para o rodapé técnico como "não coberta hoje", nunca como "sem novidades". Se um coletor falhar ou estourar o tempo, registre e siga com o que voltou.
 
-## Etapa 4 — Avaliador → Verificador → Redator
+## Etapa 4 — Avaliador → Verificador → Redator (modelo padrão: é onde está a qualidade)
 - **Avaliador** (`avaliador.md`): todos os itens + diff do BCB + dossiês + eventos dos últimos 7 dias + feedback recente.
-- **Verificador** (`verificador.md`, subagente separado, que não viu as etapas anteriores): itens com nota ≥ 3.
+- **Verificador** (`verificador.md`, subagente separado, que não viu as etapas anteriores, no modelo padrão): itens com nota ≥ 3.
 - **Redator** (`redator.md`): itens aprovados + diff + placar + saúde dos coletores → `{main, thread}`.
 
 ## Etapa 5 — Publicador

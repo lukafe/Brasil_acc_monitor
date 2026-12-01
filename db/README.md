@@ -26,7 +26,8 @@ order by version;
 - **Nada é apagado** (trigger bloqueia delete em `facts`, `sources`, `people`).
 - **Fato novo:** sempre via `brasil_monitor.upsert_fact(company_id, layer, attribute, value, confidence, source_id, kind, valid_from, change_note, run_id)`. Ela valida o vocabulário e, se o atributo é de cardinalidade única, encerra o fato anterior (`substituido`, `valid_to`, `superseded_by`).
 - **Fato errado:** `retract_fact(fact_id, nota)`.
-- **Ler um dossiê:** `select brasil_monitor.dossier_json(company_id)` (completo, 17–39 mil caracteres) ou `brasil_monitor.dossier_brief(company_id)` (resumo, ~1,7 mil — use para listas e para o avaliador).
+- **Ler um dossiê:** `select brasil_monitor.dossier_json(company_id)` (completo, 17–39 mil caracteres) ou `brasil_monitor.dossier_brief(company_id)` (resumo, ~1,7 mil — use para listas e para o avaliador) ou `brasil_monitor.dossier_focus(company_id)` (~6 mil — o que o agente de conta precisa no dia).
+- **Plano do dia:** `brasil_monitor.plano_do_dia(data, lotes=6, por_grupo=6)` → `totais`, `rotation_slot`, `lotes` e grupos da `varredura`. `brasil_monitor.urls_vistas(text[], dias=7)` diz quais URLs já foram processadas.
 - **Hipótese** exige `change_note` (o raciocínio).
 
 ## Estado após o backfill (30/11/2026)

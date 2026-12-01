@@ -11,7 +11,7 @@ Itens sobre o mesmo acontecimento (mesma empresa + mesmo fato, ou mesma norma) v
 - 🏢 `movimento` — subtipos: produto · parceria · executivo · captacao · m&a · expansao · saida_de_mercado · fornecedor
 - 🚨 `incidente` — hack, vazamento, fraude, sanção
 - 📰 `mercado` — dados do setor, players fora do universo
-- 🤝 `relacionamento` — oportunidade de interação (vem do agente de relacionamento)
+- 🤝 `relacionamento` — oportunidade de interação (vem do agente de conta: itens com `draft`)
 
 ## 3. Dar a nota (1–5)
 - **5** — mudança no BCB de qualquer empresa do universo; incidente numa empresa do universo; norma que mexe na Fase 2 da autorização, em custódia ou em segurança cibernética

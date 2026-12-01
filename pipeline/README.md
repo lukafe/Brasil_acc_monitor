@@ -3,10 +3,12 @@
 Monitoramento diário das ~143 empresas da trilha de ativos virtuais do BCB e do mercado cripto brasileiro, com resumo no Slack do time Brasil da CertiK.
 
 ```
-06:00  Edge Function bcb-snapshot (Supabase) ── grava snapshot do BCB
-07:00  Tarefa agendada do Claude (ORQUESTRADOR.md)
-         ├─ BCB: diff + saúde
-         ├─ Coletores em paralelo: mercado · universo · relacionamento
+05:47  pg_cron bcb_monitor.coletar() ── processos e subfases (API Olinda)
+06:00  pg_cron capture_bcb_snapshot() ── listas do site do BCB
+06:44  Tarefa agendada do Claude (ORQUESTRADOR.md)
+         ├─ BCB: diff + subfases + saúde
+         ├─ plano_do_dia(): lotes prontos no banco
+         ├─ Funil: [mercado + varredura do universo] → 6 agentes de conta (sonnet)
          ├─ Avaliador → Verificador → Redator
          └─ Publicador: Slack (#radar-psav-brasil) + Supabase
 Sextas  Analista semanal
