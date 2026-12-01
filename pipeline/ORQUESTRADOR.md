@@ -32,8 +32,18 @@ Se **não houver snapshot de hoje**: rode `select brasil_monitor.capture_bcb_sna
 ## Etapa 3 — Coletores em paralelo (subagentes)
 Dispare ao mesmo tempo, cada um com o seu prompt de `pipeline/agentes/` e só o contexto de que precisa:
 - **Coletor de mercado** (recebe a lista de marcas + raízes de CNPJ do universo)
-- **Coletor do universo** — um subagente por lote de até 8 empresas (≈ 7 lotes); cada um lê o `dossier_json` das suas empresas
-- **Relacionamento** — um subagente por lote de até 8 contas quentes; lê `dossier_json` e pode ler Gmail
+- **Coletor do universo** — no máximo **6 subagentes**, lotes de ~9 empresas; cada um lê o `dossier_json` das suas empresas
+- **Relacionamento** — no máximo **4 subagentes**, lotes de ~12 contas quentes; lê `dossier_json` e pode ler Gmail. Conta quente que já está num lote do universo hoje: o relacionamento usa os itens desse lote e não refaz a busca.
+
+**Orçamento de WebSearch (a cota é de ~200 por execução, somando todos os subagentes):**
+| Agente | Teto total |
+|---|---|
+| Mercado | 25 |
+| Universo (6 lotes) | 15 por lote = 90 |
+| Relacionamento (4 lotes) | 10 por lote = 40 |
+| Verificador | 20 |
+| Reserva | ~25 |
+Diga o teto no prompt de cada subagente. Dentro do lote, priorize: empresas com perguntas em aberto ou camadas bloqueado/parcial, depois contas quentes, depois o resto. Empresa que ficou sem busca vai para o rodapé técnico como "não coberta hoje", nunca como "sem novidades".
 Se um coletor falhar ou estourar o tempo, registre e siga com o que voltou.
 
 **Orçamento de buscas (WebSearch):** a execução inteira tem ~200 buscas, compartilhadas entre todos os subagentes. Em 30/11 os 14 subagentes em paralelo esgotaram a cota no meio da varredura (1–2 buscas por empresa, LinkedIn não checado). Diga a cada subagente quantas buscas ele pode gastar: mercado ≤ 15 · cada lote do universo ≤ 14 (rodízio ≤ 20) · cada lote de relacionamento ≤ 10, só para LinkedIn/decisores (notícias da empresa vêm do universo — passe a lista de marcas já cobertas) · verificador: só WebFetch. Prefira WebFetch em páginas de tag/blog já conhecidas a novas buscas.

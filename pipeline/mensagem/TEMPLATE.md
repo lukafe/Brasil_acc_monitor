@@ -4,6 +4,8 @@ Escrita pelo **redator**, publicada pelo **publicador** em `#radar-psav-brasil` 
 
 ## Post principal (curto — cabe numa tela)
 
+Data e título: use a data de **hoje no fuso America/Sao_Paulo** (não a do snapshot). Se a execução não for a agendada das 06:44 (`run_type = 'manual'` ou disparo fora do horário), o título termina com ` · 🧪 teste`. Nada de outros rótulos ("1ª execução" etc.).
+
 ```
 🇧🇷 **Radar PSAV · {dia da semana} {DD/MM}**
 _TL;DR: {N} mudanças no BCB · {N} regulação · {N} contas · {N} oportunidades_
