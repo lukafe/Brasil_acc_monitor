@@ -20,6 +20,7 @@ order by version;
 | 20261130143625 | `brasil_monitor_runs_add_bcb_snapshot_type` | `run_type = 'bcb_snapshot'` |
 | 20261130143730 | `brasil_monitor_bcb_company_map` | `bcb_company_map` + `v_bcb_ausentes` |
 | (30/11) | `brasil_monitor_dossier_brief` | `dossier_brief(company_id)` — resumo do dossiê |
+| (01/12) | `brasil_monitor_link_bcb_monitor` | liga o `bcb_monitor` (processos/subfases): `v_bcb_processos`, `v_bcb_eventos_pendentes`, `sync_status_from_monitor()`, atributo `processo_bcb` |
 
 ## Regras do banco (valem para o pipeline)
 - **Nada é apagado** (trigger bloqueia delete em `facts`, `sources`, `people`).
@@ -29,6 +30,6 @@ order by version;
 - **Hipótese** exige `change_note` (o raciocínio).
 
 ## Estado após o backfill (30/11/2026)
-143 empresas (48 diário, 95 rodízio) · 5.419 fatos atuais (2.616 alta, 2.226 média, 577 baixa; 288 hipóteses) · 129 substituídos · 60 retratados pela verificação · 711 pessoas (252 decisores) · 234 eventos · 529 perguntas abertas · 964 fontes · nenhum fato sem fonte.
+143 empresas (48 diário, 95 rodízio; +1 em 01/12: OZ Corretora de Câmbio, autorizada IN 701) · 5.419 fatos atuais (2.616 alta, 2.226 média, 577 baixa; 288 hipóteses) · 129 substituídos · 60 retratados pela verificação · 711 pessoas (252 decisores) · 234 eventos · 529 perguntas abertas · 964 fontes · nenhum fato sem fonte.
 Lacunas: limite de buscas esgotado na Etapa 2 → rodízio mais raso (média 5,7 camadas vs 7,7 no diário; 45 empresas com < 6 camadas; 38 camadas bloqueadas e 236 parciais em `layer_coverage`). O rodízio diário de 15 dias completa essas camadas — os slots foram redistribuídos em 30/11 para equilibrar empresas fracas entre os dias.
 Os dossiês renderizados em markdown e o `backfill/RELATORIO.md` ficaram na sessão do backfill (push não autorizado lá); o banco é a fonte da verdade e `dossier_json` reconstrói qualquer dossiê.

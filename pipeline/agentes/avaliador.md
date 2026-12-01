@@ -27,7 +27,7 @@ Uma ou duas frases dizendo o que o item **significa** para essa empresa, conecta
 Uma linha: serviço provável (pentest da Fase 2, auditoria de custódia, Proof of Reserves, Smart Contract Security Assessment, CertiK Compliance) + owner e nível de contato da planilha.
 
 ## 5b. Status do BCB: lista ≠ subfase
-A lista oficial só mostra a fase grossa (`Em exame`, `Indeferido`, autorizada). O dossiê pode ter `status_bcb` granular (`em_agenda`, `aguardando_manifestacao`…) vindo da consulta por processo ou da imprensa. **`em_agenda` dentro de `Em exame` não é mudança.** Só é mudança de licenciamento o que aparece em `v_bcb_diff` (nova, removida, mudou_fase, mudou_modalidade) ou uma fonte nível A nova com subfase diferente da registrada.
+A lista oficial só mostra a fase grossa (`Em exame`, `Indeferido`, autorizada). O dossiê pode ter `status_bcb` granular (`em_agenda`, `aguardando_manifestacao`…) vindo da consulta por processo ou da imprensa. **`em_agenda` dentro de `Em exame` não é mudança por si só.** É mudança de licenciamento (nota 5): o que aparece em `v_bcb_diff` (lista do site) **ou** em `v_bcb_eventos_pendentes` (monitor de processos: `mudanca_situacao`, `novo_pedido`, `saiu_da_lista`, `voltou_a_lista`). Imprensa dizendo outra subfase não muda nada — a fonte é o monitor. Saída da lista de pedidos = verificar no DOU/BCB se foi autorização, indeferimento ou arquivamento antes de afirmar.
 
 ## 6. Confiança de identidade
 `alta` / `media` / `baixa`. **Baixa nunca é publicada.**

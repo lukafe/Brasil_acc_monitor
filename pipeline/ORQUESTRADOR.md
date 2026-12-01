@@ -17,6 +17,7 @@ O snapshot é gravado às 06:00 BRT dentro do Postgres (`brasil_monitor.capture_
 - `brasil_monitor.v_bcb_diff` — mudanças entre os dois últimos snapshots (`nova`, `removida`, `mudou_fase`, `mudou_modalidade`), já com `company_id`, `brand` e `match_confidence`.
 - `brasil_monitor.v_bcb_placar` — totais por lista e fase.
 - `brasil_monitor.v_bcb_ausentes` — empresas da planilha que não aparecem em nenhuma lista do BCB.
+- **Subfases (monitor de processos):** `brasil_monitor.v_bcb_eventos_pendentes` — eventos do `bcb_monitor` (API Olinda, coleta diária às 08:47 BRT) ainda não publicados: `mudanca_situacao` (ex.: Em Agenda → Em Exame), `novo_pedido`, `saiu_da_lista`, `voltou_a_lista`, já com `company_id`/`brand`. Situação atual de cada processo: `v_bcb_processos`. Mudança de subfase é licenciamento **nível A** e entra no post principal.
 - Empresa nova no BCB sem correspondência em `bcb_company_map` → item de licenciamento ("pedido novo fora da planilha") e registrar no mapa com `company_id = null`.
 Se **não houver snapshot de hoje**: rode `select brasil_monitor.capture_bcb_snapshot();` uma vez. Se falhar de novo, use o caminho reserva (`pipeline/coletor_bcb/README.md`). Se tudo falhar → `⚠️ BCB não lido hoje`, e siga com as outras etapas.
 

@@ -47,7 +47,15 @@ Lê todo dia as duas listas oficiais do Banco Central sobre ativos virtuais, sal
 - `cnpj_root text` — 8 dígitos normalizados (chave de casamento)
 - unique passa a ser `(snapshot_date, source_list, cnpj_root, modality)`
 
+## Monitor de processos (subfases) — ligado em 01/12/2026
+
+Segunda fonte, já existente no mesmo projeto: schema `bcb_monitor` (API Olinda `Processos_Autorizacao`, pg_cron `bcb-monitor-psav-diario`, 08:47 BRT). Tem o **número PE** e a **situação** de cada processo (`Em Agenda`, `Em Exame`…). Em 01/12: 120 pedidos de SPSAV, os mesmos 120 da lista do site; 119 casados com o universo.
+- `brasil_monitor.v_bcb_processos` — processo → empresa (via `bcb_company_map`), com `status_bcb` normalizado (`situacao_to_status`).
+- `brasil_monitor.v_bcb_eventos_pendentes` — eventos ainda não publicados pelo Radar.
+- `brasil_monitor.sync_status_from_monitor()` — grava `status_bcb` e `processo_bcb` nos dossiês (fonte nível A). Primeira execução: 119 empresas, 51 status corrigidos.
+- O Radar é o dono de `bcb_monitor.eventos.notificado_em`. A tarefa antiga "Monitor BCB – pedidos de PSAV" (DM + notas no HubSpot) segue **desativada** — não religar, para não duplicar alertas. Backlog anterior a 27/11 foi marcado como notificado em 01/12.
+
 ## Lacunas conhecidas
 
-- **Histórico fino do processo:** só via "Consultar situação de processo de autorização" com o Número PE. Próximo passo: descobrir se os números PE aparecem em comunicados do BCB no DOU ou na imprensa, e guardar por empresa no dossiê.
+- ~~Histórico fino do processo~~ → resolvido pelo monitor de processos (acima). A API Olinda tem data-base mensal, mas a situação muda dentro do mês (ex.: 30/11, Coinbase Brasil e Bitcoin P2P: Em Agenda → Em Exame).
 - **Empresas que estavam na lista e somem:** podem ser desistência, autorização ou erro da fonte — o diff marca, o avaliador confirma em outras fontes.
