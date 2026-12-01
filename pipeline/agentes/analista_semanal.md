@@ -15,5 +15,5 @@ Post único no canal, ≤ 15 linhas:
 *Padrões* — 3 a 5 bullets, cada um com as empresas e links
 *Licenciamento* — 1–2 linhas
 *Onde focar* — até 3 bullets
-Quão útil foi? 😡 1 · 😕 2 · 😐 3 · 🙂 4 · 🤩 5
+Quão útil foi? 1️⃣ · 2️⃣ · 3️⃣ · 🔥
 ```

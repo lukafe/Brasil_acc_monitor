@@ -13,4 +13,4 @@
 5. Se a publicação no Slack falhar, tente uma vez; se falhar de novo, registre em `runs` e pare.
 
 ## Feedback (no início de cada execução, antes de tudo)
-Leia as reações da mensagem do dia anterior (😡 `:rage:`=1, 😕 `:confused:`=2, 😐 `:neutral_face:`=3, 🙂 `:slightly_smiling_face:`=4, 🤩 `:star-struck:`=5 — nomes como o Slack devolve nas reações) e grave em `feedback` (uma linha por reação, com usuário e nota). O avaliador usa isso.
+Leia as reações da mensagem do dia anterior (escala desde 01/12: 1️⃣ `:one:`=1, 2️⃣ `:two:`=2, 3️⃣ `:three:`=3, 🔥 `:fire:`=4 — nomes como o Slack devolve nas reações; outras reações são ignoradas) e grave em `feedback` (uma linha por reação, com usuário e nota). O avaliador usa isso.

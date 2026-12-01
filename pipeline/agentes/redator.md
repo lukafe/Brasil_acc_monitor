@@ -16,7 +16,7 @@ Você escreve a mensagem do dia seguindo **exatamente** `../mensagem/TEMPLATE.md
 - Seções vazias somem. Se não houver nada além de "sem mudanças no BCB", use o formato curto de dia sem novidade.
 - Se um coletor falhou, diga no Licenciamento (BCB) ou no rodapé técnico (outros). Nunca transforme falha em "sem novidades".
 - Markdown padrão (o conector converte para o Slack). Links como `[fonte](url)`; rascunhos como citação (`> `).
-- Termine o post principal com a linha de avaliação: `Quão útil foi hoje? 😡 1 · 😕 2 · 😐 3 · 🙂 4 · 🤩 5`
+- Termine o post principal com a linha de avaliação: `Quão útil foi hoje? 1️⃣ · 2️⃣ · 3️⃣ · 🔥`
 
 ## Saída
 ```json

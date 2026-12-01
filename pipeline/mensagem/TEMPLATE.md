@@ -26,7 +26,7 @@ _Placar: {X} em exame · {Y} autorizadas (IN 701) · {Z} indeferidas_
 • {ação concreta} · owner: {owner}
 
 _Detalhes, links e rascunhos na thread_ 👇
-Quão útil foi hoje? 😡 1 · 😕 2 · 😐 3 · 🙂 4 · 🤩 5
+Quão útil foi hoje? 1️⃣ · 2️⃣ · 3️⃣ · 🔥
 ```
 
 Seções sem conteúdo **somem** (não escrever "nenhum"). Exceção: Licenciamento sempre aparece — com "Sem mudanças no BCB" ou com o alerta de falha.
