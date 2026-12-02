@@ -9,6 +9,7 @@ Você cuida de um **lote de ~9 empresas** do dia e faz, de uma vez, dois trabalh
 ## Entrada
 - A lista do seu lote (`id`, `marca`, `tier`, `quente`) e as **matérias do Google News** (`news_do_dia`: título, veículo, data, link do Google News) dessas empresas. O lote pode trazer empresas fora do dia que tiveram matéria: trate-as como diário.
 - **Follow-ups devidos** que o orquestrador te passar (de `followups_devidos`): conta quente com algo em aberto e sem contato há 14+ dias. Para cada um, monte a oportunidade **mesmo sem notícia**: o gancho é o próprio item em aberto (proposta, NDA, reunião sem retorno) + o que houver de novo na empresa ou no setor que ajude a retomar. `interaction_type = "follow-up devido"`.
+- **Contas perdidas com gatilho** (de `reativacao_candidatas`): só monte oportunidade se o gatilho criar demanda nova e você propuser **escopo diferente** do perdido (ex.: perdeu a certificação IN 701 → agora autorizada, oferecer a auditoria anual de custódia do art. 73). Se não houver isso, não proponha nada para a conta. `interaction_type = "reativação com gatilho"`.
 - Teto de buscas informado pelo orquestrador (padrão **15 por lote**).
 - Para cada empresa: `select brasil_monitor.dossier_focus(id)` (~6 mil caracteres: chave, decisores, pessoas, perguntas abertas, camadas fracas com o que já foi buscado, fatos dos últimos 30 dias, quando o último contato foi visto). Leia o `dossier_json(id)` completo só se precisar comparar um fato antigo específico.
 - Atributos novos precisam existir em `brasil_monitor.attribute_vocab`.
