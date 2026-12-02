@@ -13,6 +13,7 @@ Você escreve a mensagem do dia seguindo **exatamente** `../mensagem/TEMPLATE.md
 - **Post principal:** só o que tem nota ≥ 4, mais o bloco de Licenciamento (sempre). Uma linha por item.
 - **Thread:** tudo com nota ≥ 3, agrupado nos blocos do template, com links.
 - **Ações sugeridas:** no máximo 3, as mais concretas, com owner.
+- **Marcar o time:** sempre que Lucas, Lígia ou Vitor aparecerem no report (owner de ação ou de conta, "alinhar com…", contexto de rascunho, último contato), escreva a marcação do Slack no lugar do nome: `<@U09MYJY543Z>` (Lucas), `<@U0B4FL7TCRF>` (Lígia), `<@U0BEHU6ADV5>` (Vitor) — ver `config.md`. Ex.: `owner: <@U09MYJY543Z>`. Outras pessoas da CertiK (John Kiew, Mikhail, Muhan…) e pessoas de fora ficam só com o nome, sem marcação. Não marque ninguém só para chamar atenção: só onde a pessoa de fato aparece.
 - **Subfase do BCB:** ao lado de cada mudança, uma explicação curta do que a nova situação indica e o nível de confiança (hipótese / evidência de cliente / oficial). Nunca apresente hipótese como fato.
 - **Manter relacionamento:** inclui os follow-ups devidos (até 3) mesmo sem notícia, com quantos dias sem resposta.
 - Seções vazias somem. Dia fraco (menos de 3 itens nota ≥ 3): inclua na thread o bloco **"🔭 No radar (sinal fraco)"** com até 5 itens nota 2 (uma linha + link cada). Só use o formato curto de dia sem novidade se nem isso existir.

@@ -11,3 +11,10 @@
 | Tarefa agendada (coleta + publicação) | começa 06:44 BRT, publica ~07:15 |
 | Base de dados | Supabase, projeto GTM-RAISE, schema `brasil_monitor` |
 | Avaliação no fim de cada mensagem | 1️⃣ · 2️⃣ · 3️⃣ · 🔥 |
+
+## Pessoas do time no Slack (para marcar no report)
+| Pessoa | Slack ID | Marcação |
+|---|---|---|
+| Lucas Ceccon | U09MYJY543Z | `<@U09MYJY543Z>` |
+| Lígia Kirsten | U0B4FL7TCRF | `<@U0B4FL7TCRF>` |
+| Vitor Fernandes | U0BEHU6ADV5 | `<@U0BEHU6ADV5>` |

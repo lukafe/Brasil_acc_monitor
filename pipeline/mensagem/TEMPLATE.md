@@ -48,6 +48,7 @@ Só diga "Sem mudanças no BCB" se o monitor e o snapshot de hoje foram lidos; s
 - Uma linha por item no post principal; detalhes vão para a thread.
 - Nomes das empresas pela marca (não razão social), com a razão social só quando houver ambiguidade.
 - Datas DD/MM. Sem jargão interno não explicado.
+- Lucas, Lígia e Vitor aparecem sempre marcados (`<@ID>`, IDs em `config.md`), inclusive em `owner:`; demais nomes, sem marcação.
 - Serviços da CertiK pelos nomes atuais: pentest, auditoria de custódia, Proof of Reserves, Smart Contract Security Assessment (nunca "SC Audit"), CertiK Compliance.
 
 ## Exemplo real
