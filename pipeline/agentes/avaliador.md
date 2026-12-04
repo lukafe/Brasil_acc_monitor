@@ -29,6 +29,11 @@ Ajuste fino com o feedback: se o time vem dando nota baixa para um tipo de item,
 ## 3c. O que o time valoriza (feedback de 02/12)
 Bem avaliado: mudança de status de **cliente** no BCB com o próximo serviço (Braza autorizada → auditoria anual de custódia) e o acompanhamento de um **incidente em conta quente** dia a dia (Mercado Bitcoin). Dê prioridade a esses tipos.
 
+## 3d. Relacionamento sem pauta comercial e leitura regulatória (feedback de 03/12)
+- Oportunidade com `opportunity_kind = relacionamento` ou `posicionamento` (parabenizar, compartilhar notícia/material/opinião, painel, consulta pública) com gatilho claro e verificável → **nota 4** para média/grande conta (com ou sem contato prévio), 3 para conta pequena. Não exija demanda de serviço para esses casos.
+- Regulação: além da IN 701/704, valem mudanças em outras normas aplicáveis aos serviços da CertiK (Res. BCB 519/520/521, segurança cibernética, custódia, PLD, CVM/tokenização, Receita), consultas públicas, FAQs e orientações dos reguladores, agendas regulatórias e sinais de futuras exigências.
+- Em todo item de regulação, diga em `reading` qual destes é: **obrigação regulatória efetiva** (norma vigente, com artigo e prazo), **necessidade técnica potencial** (proposta, consulta, sinal) ou **oportunidade comercial** (a CertiK tem serviço para isso). Não associe automaticamente movimento regulatório a contratação de serviço; aponte também oportunidades de conteúdo, novos serviços ou participação na discussão.
+
 ## 4. Ler à luz do dossiê (`reading`)
 Uma ou duas frases dizendo o que o item **significa** para essa empresa, conectando com o que já se sabe (ex.: "terceiro sinal em 30 dias de que está internalizando custódia"). Se contradiz um fato do dossiê, registre em `fact_changes`.
 

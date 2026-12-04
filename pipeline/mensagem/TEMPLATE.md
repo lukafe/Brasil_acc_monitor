@@ -19,7 +19,7 @@ _Placar: {X} em exame · {Y} autorizadas (IN 701) · {Z} indeferidas_
 {se falhou: ⚠️ BCB não lido hoje — {motivo}}
 
 🤝 **Manter relacionamento** ({N})
-• **{Empresa}**: {gancho em 1 linha} → {tipo de interação}
+• {💼|🤝|📣} **{Empresa}**: {gancho em 1 linha} → {tipo de interação}
 • **{Empresa}**: follow-up devido — {o que está em aberto}, {N} dias sem resposta → {tipo de interação}
 
 🔄 **Mudou** ({N})
@@ -39,9 +39,9 @@ Só diga "Sem mudanças no BCB" se o monitor e o snapshot de hoje foram lidos; s
 
 ## Thread (uma resposta por bloco, nesta ordem)
 
-1. **📜 Regulação** — cada item: título, 1–2 linhas do que muda e por que importa, `[fonte](url)`. Tramitações do Congresso num sub-bloco **🏛️ Congresso**: projeto, o que aconteceu, próximo passo esperado, link oficial.
+1. **📜 Regulação** — cada item: título, 1–2 linhas do que muda e por que importa, se é _obrigação efetiva_, _necessidade potencial_ ou _oportunidade comercial_, `[fonte](url)`. Tramitações do Congresso num sub-bloco **🏛️ Congresso**: projeto, o que aconteceu, próximo passo esperado, link oficial.
 2. **🏢 Universo** — por empresa: **Quem é** (o que faz, situação no BCB, relação com a CertiK e owner com papel), o que aconteceu (com as partes envolvidas), leitura à luz do dossiê, o que ainda não se sabe, ângulo CertiK, links.
-3. **🤝 Rascunhos de relacionamento** — para cada oportunidade: contexto (owner, último contato, o que está em aberto), gancho com link, e o rascunho da mensagem (curto, no tom do Lucas, pronto para copiar).
+3. **🤝 Rascunhos de relacionamento** — para cada oportunidade (com o tipo 💼 comercial · 🤝 relacionamento · 📣 posicionamento): contexto (owner, último contato, o que está em aberto), gancho com link, e o rascunho da mensagem (curto, no tom do Lucas, pronto para copiar).
 4. **📰 Mercado** — 3–8 itens de mercado que não são de contas do universo.
 5. **🧾 Rodapé técnico** — status de cada coletor (ok/falhou), nº de itens coletados vs publicados, empresas do rodízio cobertas hoje.
 

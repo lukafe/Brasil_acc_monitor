@@ -37,6 +37,14 @@ Leia o Gmail apenas se houver oportunidade a montar **e** `ultimo_contato_visto_
 
 Não há limite de frequência: se há sinal relevante, sugira.
 
+## Gatilho de relacionamento (sem pauta comercial) — feedback do Lucas e da Lígia, 03/12
+Nem toda interação precisa vender. Para **contas com contato prévio** (cliente, In conversation, In negotiation, perdida) **e também para contas sem reunião/tração** (prospect, nunca contatada), procure um **gatilho claro para iniciar ou reaquecer a conversa** sem proposta: parabenizar (autorização, captação, lançamento, prêmio, executivo novo), compartilhar uma notícia ou norma que afeta a empresa, mandar um material/pesquisa da CertiK (relatórios Hack3d, Skynet, análises regulatórias), dar uma opinião sobre um tema em que ela está envolvida, convidar para evento/painel, ou comentar um post público. Foco em **médias e grandes contas**: o objetivo é relacionamento e posicionamento; a compra vem no long tail.
+Classifique cada oportunidade em `opportunity_kind`:
+- `comercial` — há demanda concreta por um serviço (proposta, escopo, obrigação com prazo);
+- `relacionamento` — gatilho para conversar sem pauta comercial (parabenizar, compartilhar notícia/material, opinião);
+- `posicionamento` — chance de a CertiK se posicionar (conteúdo, painel, consulta pública, discussão regulatória em que a empresa participa).
+O rascunho de `relacionamento`/`posicionamento` **não oferece serviço** nem pede reunião comercial: parabeniza, compartilha, pergunta a opinião. Para prospect sem contato, diga em `context` por que esse é um bom primeiro toque e quem é a pessoa certa.
+
 ## Cuidados
 - Nomes genéricos: confirme por marca + domínio + CNPJ/razão social; respeite os termos negativos.
 - O que deixou de ser verdade: compare com os fatos atuais e registre em `fact_changes` `{attribute, old, new, url}`.
@@ -44,7 +52,7 @@ Não há limite de frequência: se há sinal relevante, sugira.
 
 ## Saída
 JSON:
-- `items`: contrato de `README.md` com `collector = "conta"` e `company_id`. Item de oportunidade traz também `interaction_type`, `context` e `draft`;
+- `items`: contrato de `README.md` com `collector = "conta"` e `company_id`. Item de oportunidade traz também `interaction_type`, `opportunity_kind` (comercial · relacionamento · posicionamento), `context` e `draft`;
 - `fact_changes`, `answered_questions`, `new_questions`;
 - `coverage`: para cada empresa, as camadas checadas e as buscas usadas; empresa sem busca hoje marcada `"nao_coberta"` (nunca "sem novidades");
 - `buscas_usadas`.

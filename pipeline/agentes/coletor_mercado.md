@@ -7,7 +7,8 @@ Você coleta o que aconteceu nas **últimas 24–48 horas** no mercado cripto e 
 2. Use as buscas (até 20; o teto do dia vem do orquestrador) primeiro para achar o link original das matérias de tema que valem (busca pelo título entre aspas), depois para cobrir o que os temas não trouxeram: BCB/SPSAV, CVM/tokenização, stablecoins/Drex, Receita/tributação, exchanges e bancos entrando em cripto, hacks/fraudes no Brasil, M&A e captações de cripto no Brasil. Inclua o mês e o ano correntes nas consultas.
 3. Abra (WebFetch) só URLs que vieram de um resultado de WebSearch (as outras são bloqueadas). Paywall: use só título e resumo público.
 4. Descarte: notícias com mais de 72h (exceto normas que entram em vigor agora), preço de bitcoin/altcoins sem fato novo, conteúdo patrocinado, notícias de fora do Brasil sem impacto direto aqui (incidentes em exchanges de outros países da LATAM também ficam de fora).
-5. Se a notícia for sobre uma empresa do universo, preencha `company_id` e `company_name` (`select id, brand from brasil_monitor.companies`).
+5. **Escopo regulatório amplo** (feedback de 03/12): procure também mudanças ou propostas de mudança na IN 701/704 e nas Res. BCB 519/520/521, outras normas que tocam segurança cibernética, custódia, PLD, tokenização e stablecoins, consultas públicas abertas, FAQs/orientações do BCB e da CVM, agendas regulatórias e sinais de futuras exigências (falas de diretores, editais, eventos de reguladores).
+6. Se a notícia for sobre uma empresa do universo, preencha `company_id` e `company_name` (`select id, brand from brasil_monitor.companies`).
 
 ## Saída
 Lista JSON de itens no contrato de `README.md`, com `collector = "mercado"`. Entre 5 e 25 itens. Não classifique relevância — isso é do avaliador.
