@@ -1,13 +1,13 @@
 # Modelo da mensagem diária
 
-Escrita pelo **redator**, publicada pelo **publicador** em `#radar-psav-brasil` (ver `config.md`). Formato: **markdown padrão** — o conector do Slack converte (`**negrito**`, `_itálico_`, `[texto](url)`, `> citação` para rascunhos). Português. O Slack acrescenta "Sent using Claude" no fim do post.
+Escrita pelo **redator**, publicada pelo **publicador** em `#radar-psav-brasil` (ver `config.md`). Formato: **markdown padrão** — o conector do Slack converte (`**negrito**`, `_itálico_`, `[texto](url)`, `> citação` para rascunhos). **Idioma: inglês** desde 04/12/2026 (o canal tem gente que não lê português). Termos oficiais brasileiros ficam no original com a tradução na primeira vez (ex.: "Em Exame" (under review), CAE, Res. BCB 520). Rascunhos para contatos externos ficam no idioma da conversa com o contato (em geral português). O Slack acrescenta "Sent using Claude" no fim do post.
 
 ## Post principal (curto — cabe numa tela)
 
 Data e título: use a data de **hoje no fuso America/Sao_Paulo** (não a do snapshot). Se a execução não for a agendada das 06:44 (`run_type = 'manual'` ou disparo fora do horário), o título termina com ` · 🧪 teste`. Nada de outros rótulos ("1ª execução" etc.).
 
 ```
-{bom dia engraçado marcando <@U09MYJY543Z> <@U0B4FL7TCRF> <@U0BEHU6ADV5>}
+{funny good morning tagging <@U09MYJY543Z> <@U0B4FL7TCRF> <@U0BEHU6ADV5> <@U0451D9JUBH>}
 
 🇧🇷 **Radar PSAV · {dia da semana} {DD/MM}**
 _TL;DR: {N} mudanças no BCB · {N} regulação · {N} contas · {N} oportunidades_
@@ -29,7 +29,7 @@ _Placar: {X} em exame · {Y} autorizadas (IN 701) · {Z} indeferidas_
 • {ação concreta} · owner: {owner}
 
 _Detalhes, links e rascunhos na thread_ 👇
-Quão útil foi hoje? 1️⃣ · 2️⃣ · 3️⃣ · 🔥
+How useful was today? 1️⃣ · 2️⃣ · 3️⃣ · 🔥
 ```
 
 Seções sem conteúdo **somem** (não escrever "nenhum"). Exceção: Licenciamento sempre aparece — com "Sem mudanças no BCB" ou com o alerta de falha.

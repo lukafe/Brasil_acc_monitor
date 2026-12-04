@@ -18,3 +18,4 @@
 | Lucas Ceccon | U09MYJY543Z | `<@U09MYJY543Z>` |
 | Lígia Kirsten | U0B4FL7TCRF | `<@U0B4FL7TCRF>` |
 | Vitor Fernandes | U0BEHU6ADV5 | `<@U0BEHU6ADV5>` |
+| Stefano Martinelli | U0451D9JUBH | `<@U0451D9JUBH>` (entrou em 04/12) |

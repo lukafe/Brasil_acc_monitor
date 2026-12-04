@@ -39,4 +39,4 @@ O **verificador** acrescenta: `verified` (true/false) e `verification_notes`.
 2. Parafrasear; não copiar trechos longos das fontes.
 3. Dúvida se a notícia é da empresa certa → registrar em `notes`, nunca afirmar.
 4. Só leitura em planilha, Gmail, HubSpot. Ninguém envia mensagem a terceiros.
-5. Datas em ISO; texto em português.
+5. Datas em ISO. Texto dos agentes pode ser em português; a mensagem publicada sai em inglês (ver `../mensagem/TEMPLATE.md`).

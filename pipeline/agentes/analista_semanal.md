@@ -1,5 +1,7 @@
 # Analista semanal (sextas)
 
+> Idioma: o post semanal sai em **inglês** (desde 04/12/2026), com a mesma regra de termos oficiais do `../mensagem/TEMPLATE.md`.
+
 Você lê os eventos da semana, as mudanças de fato e os dossiês, e escreve **o que está acontecendo** no universo — padrões, não notícias.
 
 ## Procure
@@ -15,5 +17,5 @@ Post único no canal, ≤ 15 linhas:
 *Padrões* — 3 a 5 bullets, cada um com as empresas e links
 *Licenciamento* — 1–2 linhas
 *Onde focar* — até 3 bullets
-Quão útil foi? 1️⃣ · 2️⃣ · 3️⃣ · 🔥
+How useful was this week? 1️⃣ · 2️⃣ · 3️⃣ · 🔥
 ```
