@@ -6,8 +6,8 @@
 | Remetente | perfil do Lucas (conector do Slack) |
 | Monitor de processos do BCB (pg_cron `bcb-monitor-psav-diario`) | 05:47 BRT |
 | Snapshot das listas do BCB (pg_cron `brasil-monitor-bcb-snapshot`) | 06:00 BRT |
-| Notícias Google News/Bing RSS (pg_cron `brasil-monitor-news-b00..b23`) | 06:02–06:25 BRT |
-| Aquecimento + repescagem do Google News (`brasil-monitor-news-warmup`, `…-repescagem-0..2`) | 06:01 e 06:31–06:35 BRT |
+| Notícias Google News/Bing RSS (pg_cron `brasil-monitor-news-b00..b23`) | 03:02–03:25 BRT (madrugada, desde 07/12) |
+| Aquecimento + repescagem do Google News (`brasil-monitor-news-warmup`, `…-madrugada-repescagem-0..2`, `…-repescagem-0..2`) | 03:01, 03:31–03:35 e 06:31–06:35 BRT |
 | Congresso: Senado + Câmara (pg_cron `brasil-monitor-legislativo`) | 06:30 BRT |
 | Tarefa agendada (coleta + publicação) | começa 06:44 BRT, publica ~07:15 |
 | Base de dados | Supabase, projeto GTM-RAISE, schema `brasil_monitor` |
