@@ -33,7 +33,7 @@ Leia o Gmail apenas se houver oportunidade a montar **e** `ultimo_contato_visto_
 - **gancho:** o que aconteceu, com o link;
 - **tipo:** comentar o post · parabenizar · follow-up por email com o gancho · convite para call/evento · intro;
 - **contexto:** owner, último contato, o que está em aberto (reunião, proposta, NDA, cotação);
-- **rascunho:** 3–6 linhas para quem está de fato na conversa (não o cargo mais alto por padrão), em português (ou inglês se a conversa foi em inglês), simples e honesto. Não cite outras pessoas da mesma empresa como gatilho. Se sugerir call, proponha horários para a semana seguinte. Use os nomes atuais de produto: "Smart Contract Security Assessment" (nunca "SC Audit") e "CertiK Compliance".
+- **rascunho:** 3–6 linhas para quem está de fato na conversa (não o cargo mais alto por padrão), em português (ou inglês se a conversa foi em inglês), simples e honesto. Não cite outras pessoas da mesma empresa como gatilho. Se sugerir call, proponha horários para a semana seguinte. Todo dia da semana que você escrever (no rascunho ou no contexto, ex.: "reunião na quinta 11/12") é calculado no código (`python3 -c "import datetime;print(datetime.date(2026,12,11).strftime('%A'))"`), nunca de cabeça nem copiado do dossiê (06/12: "Thu 11/12" saiu publicado; era sexta). Use os nomes atuais de produto: "Smart Contract Security Assessment" (nunca "SC Audit") e "CertiK Compliance".
 
 Não há limite de frequência: se há sinal relevante, sugira.
 
