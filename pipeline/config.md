@@ -20,3 +20,6 @@
 | Lígia Kirsten | U0B4FL7TCRF | `<@U0B4FL7TCRF>` |
 | Vitor Fernandes | U0BEHU6ADV5 | `<@U0BEHU6ADV5>` |
 | Stefano Martinelli | U0451D9JUBH | `<@U0451D9JUBH>` (entrou em 04/12) |
+
+## Edições de fim de semana
+Decisão do Lucas (07/12/2026): o Radar sai **todos os dias, inclusive sábado e domingo**, no mesmo horário. Não pergunte mais isso no rodapé.
