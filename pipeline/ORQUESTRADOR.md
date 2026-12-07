@@ -29,7 +29,7 @@ Se **não houver snapshot de hoje**: rode `select brasil_monitor.capture_bcb_sna
 - **Orçamento de contexto:** você e o avaliador usam só `dossier_brief(id)` (~1,7 mil caracteres). Os agentes de conta leem `dossier_focus(id)` (~6 mil). O `dossier_json` completo (~28 mil) só em caso pontual.
 - **Congresso (fonte oficial):** `select brasil_monitor.legislativo_do_dia(72)` — tramitações novas dos projetos acompanhados (Senado pela página oficial da matéria, Câmara pela API de dados abertos; `pg_cron` às 06:30 BRT, saúde em `runs` `legislativo`) e proposições novas sobre cripto/ativos virtuais/stablecoin descobertas na Câmara. Tramitação é item de **regulação nível A** (link oficial). Se uma notícia citar um projeto do Senado que não está em `leg_proposicoes`, cadastre-o (`casa = 'senado'`, `id_externo` = código da matéria na URL `www25.senado.leg.br/web/atividade/materias/-/materia/<código>`, `url` = essa página) para ser acompanhado a partir do dia seguinte.
 - **Follow-ups devidos:** `select brasil_monitor.followups_devidos(14, 10)` — contas quentes **vivas** com algo em aberto e último contato entre 14 e 120 dias atrás (sem repetir conta sugerida nos últimos 7 dias). Contas cuja negociação atual foi perdida (`conta_perdida`: closed lost, recusada por preço, fechou com outro fornecedor) **não entram aqui**.
-- **Não contatar:** empresas em `brasil_monitor.nao_contatar` nunca aparecem como follow-up, reativação ou rascunho (podem aparecer só como notícia/licenciamento).
+- **Não contatar:** empresas em `brasil_monitor.nao_contatar` nunca aparecem como follow-up, reativação ou oportunidade (podem aparecer só como notícia/licenciamento).
 - **Reativação de contas perdidas:** `select brasil_monitor.reativacao_candidatas(72)` — só traz conta perdida que tem **gatilho hoje** (matéria recente ou evento do BCB). Reativar só se o gatilho criar uma demanda nova por serviço da CertiK (autorização → obrigações pós-autorização como a auditoria anual de custódia do art. 73; incidente; produto/stablecoin novo; troca de custodiante ou fornecedor; norma nova) e com **escopo diferente do que foi perdido**. Nunca reabrir a mesma proposta (feedback do Lucas, 02/12: Atual e Nomad). Escolha **até 3** entre follow-ups devidos e reativações com gatilho (prioridade: gatilho concreto > In negotiation > In conversation > Client) e mande cada uma para o agente de conta do lote dela (ou para o lote com menos empresas, se ela estiver fora do dia). Elas entram em "Manter relacionamento" **mesmo sem notícia**.
 - **Subfases do BCB:** para cada evento de licenciamento, leia `select brasil_monitor.subfase_contexto('<situação nova>')` — significado (com o nível de confiança: hipótese / evidência de cliente / oficial), quantos pedidos estão nela hoje, de onde vêm e para onde vão os pedidos, e evidências de clientes. Passe ao avaliador e ao redator.
 Regras de escrita no banco: `db/README.md`.
@@ -57,10 +57,10 @@ Diga o teto e o modelo no prompt de cada subagente (`model: "sonnet"` no Agent).
 Dia fraco não vira post vazio: se poucos itens chegam a nota 3, a thread mostra até 5 itens nota 2 do universo num bloco "No radar (sinal fraco)".
 - **Avaliador** (`avaliador.md`): todos os itens + diff do BCB + dossiês + eventos dos últimos 7 dias + feedback recente.
 - **Verificador** (`verificador.md`, subagente separado, que não viu as etapas anteriores, no modelo padrão): itens com nota ≥ 3.
-- **Redator** (`redator.md`): itens aprovados + diff + placar + saúde dos coletores → `{main, thread}`.
+- **Redator** (`redator.md`): itens aprovados + diff + placar + saúde dos coletores → `{main, mensagens, thread}` (Regulação e Universo como mensagens independentes desde 07/12).
 
 ## Etapa 5 — Publicador
-Siga `publicador.md`: publicar no canal, thread, registros no Supabase, fechar o `run`.
+Siga `publicador.md`: publicar o post principal, as mensagens de Regulation e Universe, a thread (mercado + rodapé curto), registros no Supabase, fechar o `run`.
 
 ## Sextas-feiras
 Depois da mensagem diária, rode o **analista semanal** (`analista_semanal.md`) e publique o post da semana no mesmo canal.

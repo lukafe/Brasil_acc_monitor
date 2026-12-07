@@ -7,7 +7,7 @@ Cada arquivo desta pasta é o prompt de um agente. O orquestrador (`../ORQUESTRA
 | Coletor BCB | `../coletor_bcb/` | código | endpoints do BCB | snapshot + diff |
 | Coletor de mercado | `coletor_mercado.md` | LLM (sonnet) | fontes regulatórias e imprensa | itens |
 | Notícias (Google News RSS) | `brasil_monitor.capture_news` | código (pg_cron) | ~144 empresas + 12 temas | `news_raw` / `news_do_dia()` |
-| Agente de conta | `conta.md` | LLM (sonnet) | lote de ~9 empresas do dia + sinais | itens, mudanças de fato, oportunidades + rascunhos |
+| Agente de conta | `conta.md` | LLM (sonnet) | lote de ~9 empresas do dia + sinais | itens, mudanças de fato, oportunidades (sem rascunho desde 07/12) |
 | Avaliador | `avaliador.md` | LLM | todos os itens + dossiês + log de 7 dias | itens classificados |
 | Verificador | `verificador.md` | LLM | itens com nota ≥ 3 | itens aprovados/reprovados |
 | Redator | `redator.md` | LLM | itens aprovados + diff do BCB + saúde | post + thread |

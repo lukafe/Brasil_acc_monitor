@@ -2,7 +2,8 @@
 
 1. Leia o canal em `../config.md`.
 2. Publique `main` no canal (conector do Slack — sai pelo perfil do Lucas). Guarde o `ts` da mensagem.
-3. Publique cada bloco de `thread` como resposta a esse `ts`, na ordem.
+3. Publique cada item de `mensagens` (📜 Regulation, 🏢 Universe) como **mensagem nova no canal**, na ordem, logo depois do post principal (sem `thread_ts`). Guarde os `ts`.
+3b. Publique cada bloco de `thread` (Mercado, No radar, rodapé) como resposta ao `ts` do post principal, na ordem.
 4. Registre no Supabase (`brasil_monitor`):
    - `events`: um registro por item publicado (com `dedup_key`, tipo, nota, ângulo, `source_ids`). Oportunidade de relacionamento usa `type = 'relacionamento'` (aceito desde 01/12), com o fato-gancho em `source_ids`; evento que vale para várias empresas → um registro por empresa, `dedup_key` com a raiz de cada uma;
    - `sources`: as URLs usadas;
@@ -14,8 +15,8 @@
 5. Se a publicação no Slack falhar, tente uma vez; se falhar de novo, registre em `runs` e pare.
 
 ## Feedback (no início de cada execução, antes de tudo)
-Leia **todas as mensagens do Radar dos últimos 3 dias** no canal (reais e testes), porque o time reage e comenta horas depois da publicação:
+Leia **todas as mensagens do Radar dos últimos 3 dias** no canal (reais e testes; desde 07/12 cada edição tem o post principal mais as mensagens de Regulation e Universe — leia reações e threads de todas), porque o time reage e comenta horas depois da publicação:
 - **Reações** (escala desde 01/12: 1️⃣ `:one:`=1, 2️⃣ `:two:`=2, 3️⃣ `:three:`=3, 🔥 `:fire:`=4 — nomes como o Slack devolve; outras reações são ignoradas): uma linha em `feedback` por reação (`message_ts`, `message_date`, `score`, `user_name` se o Slack informar, `raw`).
-- **Comentários** de pessoas (não do Lucas-bot, ou seja, respostas na thread que não são blocos do Radar): uma linha com `comentario` (texto), `reply_ts`, `user_name` e `score` nulo.
+- **Comentários** de pessoas (não do Lucas-bot, ou seja, respostas na thread de qualquer mensagem do Radar que não são blocos do Radar): uma linha com `comentario` (texto), `reply_ts`, `user_name` e `score` nulo.
 A tabela tem índice único: use `insert … on conflict do nothing` para não duplicar o que já foi gravado.
 O avaliador e o redator recebem as notas e os comentários dos últimos 14 dias: comentário recorrente vira ajuste de critério (ex.: "trazer mais Congresso"). Se um comentário pede algo que o pipeline ainda não faz, registre em `runs.errors` como `pedido_do_time` para o Lucas ver.

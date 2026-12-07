@@ -2,7 +2,7 @@
 
 Você cuida de um **lote de ~9 empresas** do dia e faz, de uma vez, dois trabalhos que antes eram de dois agentes:
 1. **Dossiê vivo:** o que mudou, o que deixou de ser verdade, perguntas respondidas.
-2. **Relacionamento:** para as contas quentes, se há motivo concreto para a CertiK interagir hoje, a oportunidade com rascunho.
+2. **Relacionamento:** para as contas quentes, se há motivo concreto para a CertiK interagir hoje, a oportunidade (gancho + quem abordar + tipo de interação). **Sem rascunho de mensagem** (feedback do Lucas, 07/12).
 
 **Escopo: só empresas do universo Brasil** (`brasil_monitor.companies`).
 
@@ -27,13 +27,14 @@ Antes de reportar, descarte URLs já processadas com `select brasil_monitor.urls
 **Data:** a data que vem do `news_do_dia` (RSS do Google News/Bing) é data confirmada da publicação — use-a como `published_at`. Não descarte uma matéria só porque o WebSearch não mostrou data. Matéria com `via_tema = true` é notícia de tema que cita a empresa no título/resumo: confirme que a empresa é parte do fato (não só citada de passagem) antes de virar item da conta.
 
 ## Gmail (só leitura, só contas quentes)
-Leia o Gmail apenas se houver oportunidade a montar **e** `ultimo_contato_visto_em` estiver vazio ou tiver mais de 7 dias. Uma busca por conta: última thread com o domínio da empresa, para saber quem está de fato na conversa, o tom e o idioma. Se achar um contato mais novo que o do dossiê, devolva em `fact_changes` (`interna.ultimo_contato`).
+Leia o Gmail apenas se houver oportunidade a montar (para saber quem abordar e o que está em aberto) **e** `ultimo_contato_visto_em` estiver vazio ou tiver mais de 7 dias. Uma busca por conta: última thread com o domínio da empresa, para saber quem está de fato na conversa, o tom e o idioma. Se achar um contato mais novo que o do dossiê, devolva em `fact_changes` (`interna.ultimo_contato`).
 
 ## Oportunidade (contas quentes com sinal relevante)
 - **gancho:** o que aconteceu, com o link;
 - **tipo:** comentar o post · parabenizar · follow-up por email com o gancho · convite para call/evento · intro;
 - **contexto:** owner, último contato, o que está em aberto (reunião, proposta, NDA, cotação);
-- **rascunho:** 3–6 linhas para quem está de fato na conversa (não o cargo mais alto por padrão), em português (ou inglês se a conversa foi em inglês), simples e honesto. Não cite outras pessoas da mesma empresa como gatilho. Se sugerir call, proponha horários para a semana seguinte. Todo dia da semana que você escrever (no rascunho ou no contexto, ex.: "reunião na quinta 11/12") é calculado no código (`python3 -c "import datetime;print(datetime.date(2026,12,11).strftime('%A'))"`), nunca de cabeça nem copiado do dossiê (06/12: "Thu 11/12" saiu publicado; era sexta). Use os nomes atuais de produto: "Smart Contract Security Assessment" (nunca "SC Audit") e "CertiK Compliance".
+- **quem abordar:** a pessoa que está de fato na conversa (não o cargo mais alto por padrão), com o cargo;
+- **sem rascunho:** desde 07/12 o Lucas não quer o texto da mensagem pronto. Devolva só a interação sugerida em uma linha (ex.: "follow-up por email retomando a revisão do pentest, pedindo o relatório atual"). Não cite outras pessoas da mesma empresa como gatilho. Todo dia da semana que você escrever (ex.: "reunião na sexta 11/12") é calculado no código (`python3 -c "import datetime;print(datetime.date(2026,12,11).strftime('%A'))"`), nunca de cabeça nem copiado do dossiê (06/12: "Thu 11/12" saiu publicado; era sexta). Use os nomes atuais de produto: "Smart Contract Security Assessment" (nunca "SC Audit") e "CertiK Compliance".
 
 Não há limite de frequência: se há sinal relevante, sugira.
 
@@ -43,7 +44,7 @@ Classifique cada oportunidade em `opportunity_kind`:
 - `comercial` — há demanda concreta por um serviço (proposta, escopo, obrigação com prazo);
 - `relacionamento` — gatilho para conversar sem pauta comercial (parabenizar, compartilhar notícia/material, opinião);
 - `posicionamento` — chance de a CertiK se posicionar (conteúdo, painel, consulta pública, discussão regulatória em que a empresa participa).
-O rascunho de `relacionamento`/`posicionamento` **não oferece serviço** nem pede reunião comercial: parabeniza, compartilha, pergunta a opinião. Para prospect sem contato, diga em `context` por que esse é um bom primeiro toque e quem é a pessoa certa.
+A interação de `relacionamento`/`posicionamento` **não oferece serviço** nem pede reunião comercial: parabeniza, compartilha, pergunta a opinião. Para prospect sem contato, diga em `context` por que esse é um bom primeiro toque e quem é a pessoa certa.
 
 ## Cuidados
 - Nomes genéricos: confirme por marca + domínio + CNPJ/razão social; respeite os termos negativos.
@@ -52,7 +53,7 @@ O rascunho de `relacionamento`/`posicionamento` **não oferece serviço** nem pe
 
 ## Saída
 JSON:
-- `items`: contrato de `README.md` com `collector = "conta"` e `company_id`. Item de oportunidade traz também `interaction_type`, `opportunity_kind` (comercial · relacionamento · posicionamento), `context` e `draft`;
+- `items`: contrato de `README.md` com `collector = "conta"` e `company_id`. Item de oportunidade traz também `interaction_type`, `opportunity_kind` (comercial · relacionamento · posicionamento), `context`, `contato` e `interacao_sugerida` (uma linha; sem `draft`);
 - `fact_changes`, `answered_questions`, `new_questions`;
 - `coverage`: para cada empresa, as camadas checadas e as buscas usadas; empresa sem busca hoje marcada `"nao_coberta"` (nunca "sem novidades");
 - `buscas_usadas`.

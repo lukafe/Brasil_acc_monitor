@@ -11,7 +11,7 @@ Itens sobre o mesmo acontecimento (mesma empresa + mesmo fato, ou mesma norma) v
 - 🏢 `movimento` — subtipos: produto · parceria · executivo · captacao · m&a · expansao · saida_de_mercado · fornecedor
 - 🚨 `incidente` — hack, vazamento, fraude, sanção
 - 📰 `mercado` — dados do setor, players fora do universo
-- 🤝 `relacionamento` — oportunidade de interação (vem do agente de conta: itens com `draft`)
+- 🤝 `relacionamento` — oportunidade de interação (vem do agente de conta: itens com `interacao_sugerida`)
 
 ## 3. Dar a nota (1–5)
 - **5** — mudança no BCB de qualquer empresa do universo; incidente numa empresa do universo; norma que mexe na Fase 2 da autorização, em custódia ou em segurança cibernética
@@ -24,7 +24,7 @@ Ajuste fino com o feedback: se o time vem dando nota baixa para um tipo de item,
 ## 3b. Casos específicos
 - **Tramitação no Congresso** (`legislativo_do_dia`): projeto que mexe em PSAV, custódia, segregação, stablecoin ou tributação de cripto → nota 4 (5 se for votação marcada ou aprovação em comissão/plenário). Fonte oficial = nível A.
 - **Conta perdida** (closed lost, recusada por preço, fechou com outro fornecedor): follow-up "retomando a proposta" ou com o mesmo escopo → **nota 1, não publicar**. Só vira oportunidade (nota 4) com gatilho claro de demanda nova e escopo diferente do perdido; diga na leitura qual é o gatilho e por que o escopo é outro.
-- **Follow-up devido** (conta quente parada há 14+ dias, sem notícia): nota 4 se há proposta/NDA/reunião em aberto e o rascunho tem um motivo concreto para retomar; 3 se é só "manter contato". No máximo 3 por dia.
+- **Follow-up devido** (conta quente parada há 14+ dias, sem notícia): nota 4 se há proposta/NDA/reunião em aberto e há um motivo concreto para retomar; 3 se é só "manter contato". No máximo 3 por dia.
 
 ## 3c. O que o time valoriza (feedback de 02/12)
 Bem avaliado: mudança de status de **cliente** no BCB com o próximo serviço (Braza autorizada → auditoria anual de custódia) e o acompanhamento de um **incidente em conta quente** dia a dia (Mercado Bitcoin). Dê prioridade a esses tipos.
