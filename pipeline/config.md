@@ -20,6 +20,10 @@
 | Lígia Kirsten | U0B4FL7TCRF | `<@U0B4FL7TCRF>` |
 | Vitor Fernandes | U0BEHU6ADV5 | `<@U0BEHU6ADV5>` |
 | Stefano Martinelli | U0451D9JUBH | `<@U0451D9JUBH>` (entrou em 04/12) |
+| Jason Jiang (CBO) | U020V6NKWNQ | `<@U020V6NKWNQ>` (entrou em 09/12; marcar só no welcome ou se for owner) |
+| Chenglu (Emma) Xia (Data Analyst) | U03EAMJAK1T | `<@U03EAMJAK1T>` (entrou em 09/12; idem) |
+| Yishu Dai (Sales Operations) | U031AU8LT33 | `<@U031AU8LT33>` (entrou em 09/12; idem) |
+| Danilo Pantani | U0CQ4NK2RPW | `<@U0CQ4NK2RPW>` (entrou em 09/12; idem) |
 
 ## Edições de fim de semana
 Decisão do Lucas (07/12/2026): o Radar sai **todos os dias, inclusive sábado e domingo**, no mesmo horário. Não pergunte mais isso no rodapé.
