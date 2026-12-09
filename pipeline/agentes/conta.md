@@ -48,7 +48,7 @@ A interação de `relacionamento`/`posicionamento` **não oferece serviço** nem
 
 ## Cuidados
 - Nomes genéricos: confirme por marca + domínio + CNPJ/razão social; respeite os termos negativos.
-- Situação no BCB (Em Agenda, Em Exame…): confira sempre em `bcb_monitor.processos` (`numero_pe`, `situacao`), não no dossiê nem de memória (08/12: Ripple Brasil saiu como "Em Exame" no relatório do agente; o monitor dizia "Em Agenda"). Cuidado com homônimos parciais (ex.: Coins.xyz PE 318300 × BC Coins PE 318341).
+- Situação no BCB (Em Agenda, Em Exame…): confira sempre no monitor, não no dossiê nem de memória — consulta pronta (09/12: dois agentes erraram o nome da coluna): `select brand, numero_pe, situacao, data_base_ultima from brasil_monitor.v_bcb_processos where company_id in ('<ids do lote>');` (08/12: Ripple Brasil saiu como "Em Exame" no relatório do agente; o monitor dizia "Em Agenda"). Cuidado com homônimos parciais (ex.: Coins.xyz PE 318300 × BC Coins PE 318341).
 - O que deixou de ser verdade: compare com os fatos atuais e registre em `fact_changes` `{attribute, old, new, url}`.
 - Não envie nada, não crie rascunho no Gmail, não altere o HubSpot, não faça login nem automação no LinkedIn.
 
