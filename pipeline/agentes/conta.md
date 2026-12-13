@@ -26,6 +26,10 @@ Antes de reportar, descarte URLs já processadas com `select brasil_monitor.urls
 
 **Data:** a data que vem do `news_do_dia` (RSS do Google News/Bing) é data confirmada da publicação — use-a como `published_at`. Não descarte uma matéria só porque o WebSearch não mostrou data. **Exceção (10/12):** o Google News às vezes reindexa matéria antiga com data nova (Banco Genial: decisão de 12/08 saiu datada 09/12; Bradesco vendendo BTC/ETH/SOL: anúncio de 12/08 datado 08/12; Ripio wFIAT: lançamento de 16/09 datado 08/12). Se o dossiê (`fatos_30d`, eventos) ou o texto da matéria já mostram o mesmo fato com data anterior, vale a data do fato, e a matéria sai como republicação. Matéria com `via_tema = true` é notícia de tema que cita a empresa no título/resumo: confirme que a empresa é parte do fato (não só citada de passagem) antes de virar item da conta.
 
+**Follow-up devido: confira o Gmail antes (13/12).** O `followups_devidos` usa o `ultimo_contato` do dossiê (HubSpot/Slack), que pode estar atrasado: em 13/12 vieram Bloquo (69 dias), Parfin (68) e Circle (40), e o Gmail mostrava emails de 07/12 e uma call em 09/12. Antes de montar a oportunidade, faça uma busca no Gmail pelo domínio da conta. Se houver contato nos últimos 14 dias, devolva o contato novo em `fact_changes` (`interna.ultimo_contato`) e monte a oportunidade a partir do que está realmente em aberto (ex.: proposta prometida na call), não do item antigo. Se o último email nosso estiver sem resposta há menos de 10 dias, não sugira outro toque.
+
+**Cobertura (13/12):** não encerre com buscas sobrando e contas quentes sem nenhuma busca. Antes de fechar, gaste pelo menos 1 busca em cada conta quente do lote (posts no LinkedIn, decisores).
+
 ## Gmail (só leitura, só contas quentes)
 Leia o Gmail apenas se houver oportunidade a montar (para saber quem abordar e o que está em aberto) **e** `ultimo_contato_visto_em` estiver vazio ou tiver mais de 7 dias. Uma busca por conta: última thread com o domínio da empresa, para saber quem está de fato na conversa, o tom e o idioma. Se achar um contato mais novo que o do dossiê, devolva em `fact_changes` (`interna.ultimo_contato`).
 
