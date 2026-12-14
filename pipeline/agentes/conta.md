@@ -22,6 +22,8 @@ Você cuida de um **lote de ~9 empresas** do dia e faz, de uma vez, dois trabalh
 
 WebFetch só em URLs que vieram de um resultado de WebSearch (as outras são bloqueadas). Item sem link original achado: use o link do Google News e diga o veículo em `notes`.
 
+**Link original (14/12):** busca pelo título entre aspas quase não acha matéria recente. Use `WebSearch` com `allowed_domains` = domínio do veículo (ex.: `["bitnoticias.com.br"]`) e 4–6 palavras-chave do título, sem aspas; depois WebFetch na URL devolvida.
+
 Antes de reportar, descarte URLs já processadas com `select brasil_monitor.urls_vistas(array[...])`.
 
 **Data:** a data que vem do `news_do_dia` (RSS do Google News/Bing) é data confirmada da publicação — use-a como `published_at`. Não descarte uma matéria só porque o WebSearch não mostrou data. **Exceção (10/12):** o Google News às vezes reindexa matéria antiga com data nova (Banco Genial: decisão de 12/08 saiu datada 09/12; Bradesco vendendo BTC/ETH/SOL: anúncio de 12/08 datado 08/12; Ripio wFIAT: lançamento de 16/09 datado 08/12). Se o dossiê (`fatos_30d`, eventos) ou o texto da matéria já mostram o mesmo fato com data anterior, vale a data do fato, e a matéria sai como republicação. Matéria com `via_tema = true` é notícia de tema que cita a empresa no título/resumo: confirme que a empresa é parte do fato (não só citada de passagem) antes de virar item da conta.
