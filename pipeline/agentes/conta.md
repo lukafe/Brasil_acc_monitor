@@ -30,6 +30,8 @@ Antes de reportar, descarte URLs já processadas com `select brasil_monitor.urls
 
 **Follow-up devido: confira o Gmail antes (13/12).** O `followups_devidos` usa o `ultimo_contato` do dossiê (HubSpot/Slack), que pode estar atrasado: em 13/12 vieram Bloquo (69 dias), Parfin (68) e Circle (40), e o Gmail mostrava emails de 07/12 e uma call em 09/12. Antes de montar a oportunidade, faça uma busca no Gmail pelo domínio da conta. Se houver contato nos últimos 14 dias, devolva o contato novo em `fact_changes` (`interna.ultimo_contato`) e monte a oportunidade a partir do que está realmente em aberto (ex.: proposta prometida na call), não do item antigo. Se o último email nosso estiver sem resposta há menos de 10 dias, não sugira outro toque.
 
+**Relação com a CertiK em item de licenciamento: confira o Gmail também (16/12).** O dossiê dizia "nunca contatada" para a Bloxtrade, mas havia troca de emails desde 07/12 (o COO respondeu que o pentest está em curso e que a CLA já audita), e o email da contato sugerida tinha voltado. Antes de escrever "nunca contatada" ou sugerir alguém para abordar, faça uma busca no Gmail pelo domínio e pela marca (o domínio do email pode diferir do site: `bloxtrade.com.br` × `bloxtrade.global`).
+
 **Cobertura (13/12):** não encerre com buscas sobrando e contas quentes sem nenhuma busca. Antes de fechar, gaste pelo menos 1 busca em cada conta quente do lote (posts no LinkedIn, decisores).
 
 ## Gmail (só leitura, só contas quentes)
