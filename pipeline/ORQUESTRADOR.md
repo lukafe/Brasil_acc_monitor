@@ -49,6 +49,7 @@ Regras de escrita no banco: `db/README.md`.
 ## Etapa 3 — Coleta (subagentes, modelo `sonnet`, em paralelo)
 - **Coletor de mercado** (`coletor_mercado.md`): recebe as matérias de `temas` do `news_do_dia`; teto de **20** buscas.
 - **Agente de conta** (`conta.md`): **6 subagentes**, um por lote, teto de **15** buscas cada. Cada um recebe a sua lista do plano **e as matérias do `news_do_dia` das suas empresas**.
+- **Disparo em paralelo (19/12):** chame o coletor de mercado e os 6 agentes de conta **na mesma mensagem** (7 chamadas Agent juntas). Em 19/12 o mercado foi disparado sozinho e bloqueou ~7 min antes dos lotes começarem.
 - Empresa **fora do dia** com matéria no `news_do_dia`: entra no lote com menos empresas (no máximo 4 extras por lote; o excedente vai para o mercado como item, ou para o rodapé como "sinal não aprofundado").
 
 **Orçamento de WebSearch** (cota de ~200 por execução, somando todos os subagentes):
