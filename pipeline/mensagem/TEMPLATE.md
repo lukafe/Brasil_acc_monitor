@@ -18,14 +18,14 @@ _TL;DR: {N} mudanças no BCB · {N} regulação · {N} contas · {N} oportunidad
 _Placar: {X} em exame · {Y} autorizadas (IN 701) · {Z} indeferidas_
 {se falhou: ⚠️ BCB não lido hoje — {motivo}}
 
-🤝 **Manter relacionamento** ({N})
+🤝 **Keep the relationship** ({N})
 • {💼|🤝|📣} **{Empresa}**: {gancho em 1 linha} → {tipo de interação} com {contato (cargo)}
 • **{Empresa}**: follow-up devido — {o que está em aberto}, {N} dias sem resposta → {tipo de interação}
 
-🔄 **Mudou** ({N})
+🔄 **Changed** ({N})
 • {Empresa}: {fato antigo} → {fato novo}
 
-🎯 **Ações sugeridas** (máx. 3)
+🎯 **Suggested actions** (máx. 3)
 • {ação concreta} · owner: {owner}
 
 _Regulation and Universe below as separate posts · market and footer in the thread_ 👇
@@ -59,6 +59,7 @@ Falha vira ⚠️ + motivo curto na própria linha de status. Detalhes (buscas, 
 Sem bloco de rascunhos (removido em 07/12, feedback do Lucas).
 
 ## Regras de redação
+- Títulos de seção sempre em inglês, como no modelo acima: _Licensing, Keep the relationship, Changed, Suggested actions_ (23/12 saíram três em português porque o modelo os trazia assim).
 - Todo item tem link. Sem link, não entra.
 - Uma linha por item no post principal; detalhes vão para as mensagens de Regulation e Universe.
 - Nomes das empresas pela marca (não razão social), com a razão social só quando houver ambiguidade.
