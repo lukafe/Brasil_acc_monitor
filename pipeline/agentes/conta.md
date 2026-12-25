@@ -32,6 +32,8 @@ Antes de reportar, descarte URLs já processadas com `select brasil_monitor.urls
 
 **Relação com a CertiK em item de licenciamento: confira o Gmail também (16/12).** O dossiê dizia "nunca contatada" para a Bloxtrade, mas havia troca de emails desde 07/12 (o COO respondeu que o pentest está em curso e que a CLA já audita), e o email da contato sugerida tinha voltado. Antes de escrever "nunca contatada" ou sugerir alguém para abordar, faça uma busca no Gmail pelo domínio e pela marca (o domínio do email pode diferir do site: `bloxtrade.com.br` × `bloxtrade.global`).
 
+**Follow-up já sugerido duas vezes (25/12):** antes de montar um follow-up devido, confira em `dossier_brief(id)->'ultimos_eventos'` (ou em `events`) quantas vezes a mesma pendência já saiu como `relacionamento`. Se já saiu 2 vezes sem fato novo, não monte a oportunidade: registre em `coverage` (o redator não pode publicar a 3ª vez). Em 25/12 a Webull veio de `followups_devidos` já sugerida em 06/12 e 15/12.
+
 **Cobertura (13/12):** não encerre com buscas sobrando e contas quentes sem nenhuma busca. Antes de fechar, gaste pelo menos 1 busca em cada conta quente do lote (posts no LinkedIn, decisores).
 
 ## Gmail (só leitura, só contas quentes)
