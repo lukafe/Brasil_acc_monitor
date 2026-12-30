@@ -11,6 +11,7 @@ Você coleta o que aconteceu nas **últimas 24–48 horas** no mercado cripto e 
 6. **Deduplicação antes de buscar (20/12):** confira o que já saiu em execuções reais (`dedup_key` em `brasil_monitor.events`, ou o arquivo que o orquestrador te passar) **antes** de gastar busca com uma matéria de tema. Em 20/12, 6 dos 8 itens que voltaram já tinham sido publicados (Circle, Mercado Bitcoin, Hack3d, Res. 639…) e a thread de Mercado saiu com 2 itens.
 7. **Operações policiais e decisões judiciais (21/12):** abra o corpo da matéria e procure marcas do universo, porque o título quase nunca as traz (Operação Cofre Ativo, de 26/11, citava Transfero, Mercado Bitcoin, BRX e Unblock e só apareceu em 20/12). Separe sempre investigado, destinatário de valores e destinatário de ordem judicial.
 8. Se a notícia for sobre uma empresa do universo, preencha `company_id` e `company_name` (`select id, brand from brasil_monitor.companies`).
+9. **Nome comercial ≠ marca do universo (30/12):** antes de marcar uma empresa como "fora do universo", procure o nome e o domínio em `aliases` e nos fatos (`select company_id, attribute, value from brasil_monitor.v_facts_current where value::text ilike '%<nome>%'`). Em 30/12 o ataque à **Brasil Bitcoin** veio como "fora do universo", mas a exchange é operada pela **Brasil 8** (cliente, pedido no BCB em nome dela).
 
 ## Saída
 Lista JSON de itens no contrato de `README.md`, com `collector = "mercado"`. Entre 5 e 25 itens. Não classifique relevância — isso é do avaliador.
