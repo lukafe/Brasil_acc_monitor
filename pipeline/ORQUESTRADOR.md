@@ -47,6 +47,7 @@ Se **não houver snapshot de hoje**: rode `select brasil_monitor.capture_bcb_sna
 Regras de escrita no banco: `db/README.md`.
 
 - **Agenda do Lucas (Google Calendar, só leitura, 15/12):** confira as reuniões com contas do universo de hoje até 7 dias à frente. O dossiê dizia "não abordar" a KuCoin, mas ela havia procurado a CertiK em 10/12 e tinha call no dia. Publique só reuniões com contas do universo e associações do setor; nada pessoal.
+  - **Follow-ups já agendados (31/12):** a agenda do Lucas tem blocos "Follow-up: <conta>" (ex.: KuCoin, Bybit, Bloquo em 04/01; Binance em 05/01). Conta com bloco desses nos próximos 7 dias não sai como follow-up devido; passe a lista aos agentes de conta e, se houver notícia da conta, use-a como gancho para o follow-up já marcado (em "Suggested actions").
 
 ## Etapa 3 — Coleta (subagentes, modelo `sonnet`, em paralelo)
 - **Coletor de mercado** (`coletor_mercado.md`): recebe as matérias de `temas` do `news_do_dia`; teto de **20** buscas.
